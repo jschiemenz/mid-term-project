@@ -1,6 +1,6 @@
 # Group Contract
 
-**Project title:** mid term project - Topography & Connectivity: data centers & rural areas
+**Project title:** mid term project - Topography & Connectivity: data centers & natural resources
 **Group name or number:** Group 2  
 **Agreement date:** 20.10.2026 
 
