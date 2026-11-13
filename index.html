@@ -1,1 +1,132 @@
 basic framework of our website 
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Centers – Interactive Story Map</title>
+
+    <link rel="stylesheet" href="src/css/style.css">
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="hero">
+        <p class="subtitle">INTERACTIVE GIS STORY MAP</p>
+
+        <h1>DATA CENTERS</h1>
+
+        <p class="hero-description">
+            Exploring the Geography of Digital Infrastructure
+        </p>
+
+        <a href="#introduction" class="scroll-button">
+            Explore the Story ↓
+        </a>
+    </header>
+
+
+    <!-- INTRODUCTION -->
+    <main>
+
+        <section id="introduction" class="content-section">
+
+            <h2>Introduction</h2>
+
+            <p>
+                Data centers are essential components of modern
+                digital infrastructure. They store, process and
+                distribute enormous amounts of data.
+
+                This story map explores their geographical
+                distribution and spatial patterns.
+            </p>
+
+        </section>
+
+
+        <!-- MAP -->
+        <section id="map-section" class="content-section">
+
+            <h2>Explore the Data Centers</h2>
+
+            <p>
+                Explore the geographical distribution of data
+                centers using the interactive map.
+                Click on individual locations to discover more.
+            </p>
+
+            <div class="map-controls">
+                <button id="reset-map">Reset Map</button>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="legend">
+                <h3>Map Legend</h3>
+                <p>
+                    <span class="legend-dot"></span>
+                    Data Center Location
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS -->
+        <section id="analysis" class="content-section">
+
+            <h2>Spatial Patterns</h2>
+
+            <p>
+                Which regions have the highest concentration
+                of data centers? What geographical patterns
+                can be identified?
+            </p>
+
+            <p id="location-count">
+                Data centers displayed: Waiting for data...
+            </p>
+
+        </section>
+
+
+        <!-- CONCLUSION -->
+        <section id="conclusion" class="content-section">
+
+            <h2>Conclusion</h2>
+
+            <p>
+                This section will present the main findings
+                and conclusions of the spatial analysis.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>GIS Course | Interactive Story Map | 2026</p>
+    </footer>
+
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Project JavaScript -->
+    <script type="module" src="src/js/story.js"></script>
+
+</body>
+</html>
