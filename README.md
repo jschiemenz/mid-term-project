@@ -4,8 +4,8 @@ topography &amp; connectivity: data centers vs. natural resources
 idea behind the story map: 
 - we have the different locations on a map and if the user clicks on one point you get further information such as 'power capacity' and 'name' of the data center
 
-index.html: general framework of the website, main file that connects all the different files 
-style.css: design of the story map 
-data.js: focusses on the geojson data 
-map.js: actual creation of the story map itself 
-story.js: connects data with map functionality 
+- index.html: general framework of the website, main file that connects all the different files 
+- style.css: design of the story map 
+- data.js: focusses on the geojson data 
+- map.js: actual creation of the story map itself 
+- story.js: connects data with map functionality 
