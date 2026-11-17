@@ -11,10 +11,15 @@ file explanation:
 - map.js: actual creation of the story map itself 
 - story.js: connects data with map functionality 
 
---- Jette ---
+
+--- Jette --- 
 Creation of the map: 
   1. Map Initialization
   2. Base Maps
   3. Data
   4. Markers and popups
   5. Layer controls 
+
+---
+
+
