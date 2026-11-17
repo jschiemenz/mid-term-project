@@ -88,7 +88,7 @@ dataCenterLayer.addTo(map);
 // When locations.geojson is ready, change
 // LOAD_GEOJSON to true.
 
-const LOAD_GEOJSON = false;
+const LOAD_GEOJSON = true;
 
 if (LOAD_GEOJSON) {
 
