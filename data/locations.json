@@ -1,0 +1,16 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [34.9979829,-90.0348674]
+  },
+  "properties": {
+    "name": "Colossus",
+    "h100equ":"11116725618999500,00",
+    "pwrcspt":"946",
+    "Owner":"SpaceXAI #confident",
+    "Users":"Anthropic #confident, Cursor #confident, SpaceXAI #confident",
+    "Country":"United States",
+    "Address":"5420 Tulane Rd, Memphis, TN 38109"
+  }
+}
