@@ -1,28 +1,14 @@
 
-   INTERACTIVE STORY MAP
-   Project: Data Centers & Natural Resources
-   Library: Leaflet
 
-// 1. INITIALIZE MAP
+/*
+INTERACTIVE STORY MAP
+Project: Data Centers & Natural Resources
+Library: Leaflet
+*/
 
-const map = L.map('map', {
-    center: [30, 10],
-    zoom: 2,
-    minZoom: 2
-});
-
-// Background map (OpenStreetMap)
-const baseMap = L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {
-        attribution: '&copy; OpenStreetMap contributors'
-    }
-).addTo(map);
-
-
-// 2. DATA CENTERS
-// Replace here with our data when we have them. 
-// Coordinates must be [latitude, longitude].
+// ==========================================
+// 1. DATA CENTERS
+// ==========================================
 
 const dataCenters = [
     {
@@ -38,144 +24,161 @@ const dataCenters = [
     }
 ];
 
-// 3. CREATE DATA CENTER MARKERS
 
-const dataCenterLayer = L.layerGroup();
+// ==========================================
+// 2. INITIALIZE MAP
+// ==========================================
 
-dataCenters.forEach(center => {
+let map;
+let dataCenterLayer;
 
-    const marker = L.circleMarker(
-        [center.latitude, center.longitude],
+const initialCenter = [34.9979829, -90.0348674];
+const initialZoom = 8;
+
+export function initializeMap() {
+
+    map = L.map('map', {
+        center: initialCenter,
+        zoom: initialZoom,
+        minZoom: 2
+    });
+
+    // OpenStreetMap background
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
         {
-            radius: 8,
-            color: '#174A72',
-            fillColor: '#2986C8',
-            fillOpacity: 0.85,
-            weight: 2
+            attribution: '&copy; OpenStreetMap contributors'
         }
-    );
-
-    const popupContent = `
-        <div class="map-popup">
-            <h3>${center.name}</h3>
-            <p><strong>Company:</strong> ${center.company}</p>
-            <p><strong>Country:</strong> ${center.country}</p>
-            <p><strong>Energy use:</strong> ${center.energy}</p>
-            <p><strong>Water use:</strong> ${center.water}</p>
-            <p>${center.description}</p>
-        </div>
-    `;
-
-    marker.bindPopup(popupContent);
-
-    marker.addTo(dataCenterLayer);
-
-});
-
-dataCenterLayer.addTo(map);
+    ).addTo(map);
 
 
-// 4. GEOJSON SUPPORT
-// When locations.geojson is ready, change
-// LOAD_GEOJSON to true.
+    // ==========================================
+    // 3. CREATE DATA CENTER MARKERS
+    // ==========================================
 
-const LOAD_GEOJSON = true;
+    dataCenterLayer = L.layerGroup();
 
-if (LOAD_GEOJSON) {
+    dataCenters.forEach(center => {
 
-    fetch('./data/locations.geojson')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Could not load GeoJSON file");
+        const marker = L.circleMarker(
+            [center.latitude, center.longitude],
+            {
+                radius: 9,
+                color: '#174A72',
+                fillColor: '#2986C8',
+                fillOpacity: 0.85,
+                weight: 2
             }
-            return response.json();
-        })
-        .then(geojsonData => {
+        );
 
-            const geojsonLayer = L.geoJSON(geojsonData, {
+        const popupContent = `
+            <div class="map-popup">
 
-                pointToLayer: function(feature, latlng) {
-                    return L.circleMarker(latlng, {
-                        radius: 8,
-                        color: '#174A72',
-                        fillColor: '#2986C8',
-                        fillOpacity: 0.85
-                    });
-                },
+                <h3>${center.name}</h3>
 
-                onEachFeature: function(feature, layer) {
+                <p>
+                    <strong>Owner:</strong>
+                    ${center.owner}
+                </p>
 
-                    const properties = feature.properties || {};
+                <p>
+                    <strong>Users:</strong>
+                    ${center.users}
+                </p>
 
-                    const popup = `
-                        <h3>${properties.name || "Data Center"}</h3>
-                        <p><strong>Company:</strong>
-                        ${properties.company || "Unknown"}</p>
-                        <p><strong>Country:</strong>
-                        ${properties.country || "Unknown"}</p>
-                        <p><strong>Water use:</strong>
-                        ${properties.water || "Unknown"}</p>
-                        <p><strong>Energy use:</strong>
-                        ${properties.energy || "Unknown"}</p>
-                    `;
+                <p>
+                    <strong>Country:</strong>
+                    ${center.country}
+                </p>
 
-                    layer.bindPopup(popup);
-                }
+                <p>
+                    <strong>Power consumption:</strong>
+                    ${center.power}
+                </p>
 
-            }).addTo(map);
+                <p>
+                    <strong>H100 equivalents:</strong>
+                    ${center.h100equ}
+                </p>
 
-            // Optional: zoom to the GeoJSON features
-            if (geojsonLayer.getLayers().length > 0) {
-                map.fitBounds(geojsonLayer.getBounds(), {
-                    padding: [30, 30],
-                    maxZoom: 8
-                });
-            }
+                <p>
+                    <strong>Address:</strong>
+                    ${center.address}
+                </p>
 
-        })
-        .catch(error => {
-            console.error("GeoJSON error:", error);
-        });
+            </div>
+        `;
+
+        marker.bindPopup(popupContent);
+
+        marker.addTo(dataCenterLayer);
+
+    });
+
+    dataCenterLayer.addTo(map);
+
+
+    // ==========================================
+    // 4. LAYER CONTROL
+    // ==========================================
+
+    const overlayMaps = {
+        "Data Centers": dataCenterLayer
+    };
+
+    L.control.layers(
+        null,
+        overlayMaps,
+        { collapsed: false }
+    ).addTo(map);
+
+
+    // ==========================================
+    // 5. MAP LEGEND
+    // ==========================================
+
+    const legend = L.control({
+        position: 'bottomright'
+    });
+
+    legend.onAdd = function() {
+
+        const div = L.DomUtil.create('div', 'map-legend');
+
+        div.innerHTML = `
+            <h4>Map Legend</h4>
+
+            <p>
+                <span style="
+                    display:inline-block;
+                    width:12px;
+                    height:12px;
+                    border-radius:50%;
+                    background:#2986C8;
+                    margin-right:6px;">
+                </span>
+                Data Centers
+            </p>
+        `;
+
+        return div;
+    };
+
+    legend.addTo(map);
+
+    return dataCenters.length;
 }
 
 
-// 6. LAYER CONTROL
+// ==========================================
+// 6. RESET MAP
+// ==========================================
 
-const overlayMaps = {
-    "Data Centers": dataCenterLayer,
-};
+export function resetMap() {
 
-L.control.layers(
-    null,
-    overlayMaps,
-    { collapsed: false }
-).addTo(map);
+    if (map) {
+        map.setView(initialCenter, initialZoom);
+    }
 
-
-// 7. MAP LEGEND
-
-const legend = L.control({ position: 'bottomright' });
-
-legend.onAdd = function() {
-
-    const div = L.DomUtil.create('div', 'map-legend');
-
-    div.innerHTML = `
-        <h4>Map Legend</h4>
-        <p>
-            <span style="
-                display:inline-block;
-                width:12px;
-                height:12px;
-                border-radius:50%;
-                background:#2986C8;
-                margin-right:6px;">
-            </span>
-            Data Centers
-        </p>
-    `;
-
-    return div;
-};
-
-legend.addTo(map);
+}
