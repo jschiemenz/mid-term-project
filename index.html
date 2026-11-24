@@ -10,22 +10,22 @@ basic framework of our website
 
     <title>Data Centers – Interactive Story Map</title>
 
-   <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet/dist/leaflet.css"
->
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
 
-<div id="map"></div>
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="src/css/style.css">
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="src/js/map.js"></script>
-    
 </head>
 
 <body>
 
     <!-- HEADER -->
     <header class="hero">
+
         <p class="subtitle">INTERACTIVE GIS STORY MAP</p>
 
         <h1>DATA CENTERS</h1>
@@ -37,6 +37,7 @@ basic framework of our website
         <a href="#introduction" class="scroll-button">
             Explore the Story ↓
         </a>
+
     </header>
 
 
@@ -74,14 +75,18 @@ basic framework of our website
                 <button id="reset-map">Reset Map</button>
             </div>
 
+            <!-- IMPORTANT: Only ONE map container -->
             <div id="map"></div>
 
             <div class="legend">
+
                 <h3>Map Legend</h3>
+
                 <p>
                     <span class="legend-dot"></span>
                     Data Center Location
                 </p>
+
             </div>
 
         </section>
@@ -120,15 +125,21 @@ basic framework of our website
     </main>
 
 
+    <!-- FOOTER -->
     <footer>
-        <p>GIS Course | Interactive Story Map | 2026</p>
+
+        <p>
+            Introduction in GIS and Digital Geographies |
+            Interactive Story Map | 2026
+        </p>
+
     </footer>
 
 
-    <!-- Leaflet JavaScript -->
+    <!-- LEAFLET JAVASCRIPT: LOAD ONLY ONCE -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Project JavaScript -->
+    <!-- PROJECT JAVASCRIPT -->
     <script type="module" src="src/js/story.js"></script>
 
 </body>
