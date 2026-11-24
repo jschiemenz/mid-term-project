@@ -26,25 +26,16 @@ const baseMap = L.tileLayer(
 
 const dataCenters = [
     {
-        name: "Example Data Center 1",
-        company: "Example Company",
-        country: "Austria",
-        latitude: 47.4979,
-        longitude: 19.0402,
-        energy: "Add energy consumption",
-        description: "Example description."
-    },
-
-    {
-        name: "Example Data Center 2",
-        company: "Example Company",
-        country: "Germany",
-        latitude: 50.1109,
-        longitude: 8.6821,
-        energy: "Add energy consumption",
-        description: "Example description."
+        name: "Colossus 2",
+        h100equ: "11116725618999500,00",
+        power: "946 MW",
+        owner: "SpaceXAI #confident",
+        users: "Anthropic #confident, Cursor #confident, SpaceXAI #confident",
+        country: "United States",
+        address: "5420 Tulane Rd, Memphis, TN 38109",
+        latitude: 34.9979829,
+        longitude: -90.0348674
     }
-
 ];
 
 // 3. CREATE DATA CENTER MARKERS
