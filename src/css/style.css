@@ -1,4 +1,15 @@
 #map {
-    height: 650px;
+    height: 600px;
     width: 100%;
+    border-radius: 8px;
+}
+
+.map-popup h3 {
+    color: #174A72;
+}
+
+.map-legend {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 5px;
 }
