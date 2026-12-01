@@ -471,7 +471,7 @@ function createDataCenterMarkers() {
             {
                 radius: 9,
                 color: "#174A72",
-                fillColor: "#2986C8",
+                fillColor: "#ef4883",
                 fillOpacity: 0.85,
                 weight: 2
             }
