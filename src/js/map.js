@@ -1,9 +1,8 @@
 
 /*
 INTERACTIVE STORY MAP
-Project: Data Centers & Natural Resources
-Library: Leaflet + Turf.js
-Water Data: OpenStreetMap / Overpass API
+Data Centers & Natural Resources
+Leaflet + Turf.js + OpenStreetMap
 */
 
 // ==========================================
@@ -12,7 +11,7 @@ Water Data: OpenStreetMap / Overpass API
 
 const dataCenters = [
     {
-        name: "Colossus 2",
+        name: "Colossus",
         h100equ: "11116725618999500,00",
         power: "946 MW",
         owner: "SpaceXAI #confident",
@@ -21,13 +20,51 @@ const dataCenters = [
         address: "5420 Tulane Rd, Memphis, TN 38109",
         latitude: 34.9979829,
         longitude: -90.0348674
+    },
+    {
+        name: "OpenAI Stargate Abilene",
+        h100equ: "10186963112683200,00",
+        power: "824 MW",
+        owner: "Oracle #confident",
+        users: "OpenAI #confident",
+        country: "United States",
+        address: "5502 Spinks Rd, Abilene, TX 79601",
+        latitude: 32.4942321,
+        longitude: -99.8009071
+    },
+    {
+        name: "Anthropic-Amazon New Carlisle",
+        h100equ: "8184284992420410,00",
+        power: "1037 MW",
+        owner: "Amazon #confident",
+        users: "Anthropic #confident",
+        country: "United States",
+        address: "55001 Larrison Blvd, New Carlisle, IN 46552",
+        latitude: 41.6757079,
+        longitude: -86.4624847
+    },
+    {
+        name: "Microsoft Fairwater Atlanta",
+        h100equ: "7687687220818600,00",
+        power: "636 MW",
+        owner: "Microsoft #confident",
+        users: "OpenAI #likely, Microsoft #likely",
+        country: "United States",
+        address: "1435 Hwy 54 W, Fayetteville, GA 30214",
+        latitude: 33.44614650386647,
+        longitude: -84.52420032547998
     }
 ];
 
 
 // ==========================================
-// 2. INITIALIZE VARIABLES
+// 2. CONFIGURATION
 // ==========================================
+
+const WATER_SEARCH_RADIUS = 10000;
+
+const initialCenter = [38, -92];
+const initialZoom = 4;
 
 let map;
 let dataCenterLayer;
@@ -38,9 +75,6 @@ let buffer10kmLayer;
 
 const markerReferences = new Map();
 
-const initialCenter = [34.9979829, -90.0348674];
-const initialZoom = 8;
-
 
 // ==========================================
 // 3. LOAD WATER DATA FROM OSM
@@ -48,41 +82,74 @@ const initialZoom = 8;
 
 async function loadWaterData() {
 
-    const bounds = map.getBounds();
+    const allElements = new Map();
 
-    const south = bounds.getSouth();
-    const west = bounds.getWest();
-    const north = bounds.getNorth();
-    const east = bounds.getEast();
+    for (const center of dataCenters) {
 
-    const bbox = `${south},${west},${north},${east}`;
+        const lat = center.latitude;
+        const lon = center.longitude;
 
-    const query = `
-        [out:json][timeout:60];
+        const query = `
+            [out:json][timeout:60];
 
-        (
-            way["waterway"~"^(river|stream|canal)$"](${bbox});
-            way["natural"="water"](${bbox});
-            relation["natural"="water"](${bbox});
-            way["landuse"="reservoir"](${bbox});
-        );
+            (
+                way(around:${WATER_SEARCH_RADIUS},${lat},${lon})
+                    ["waterway"~"^(river|stream|canal)$"];
 
-        out geom;
-    `;
+                way(around:${WATER_SEARCH_RADIUS},${lat},${lon})
+                    ["natural"="water"];
 
-    const response = await fetch(
-        "https://overpass-api.de/api/interpreter",
-        {
-            method: "POST",
-            body: "data=" + encodeURIComponent(query)
+                way(around:${WATER_SEARCH_RADIUS},${lat},${lon})
+                    ["landuse"="reservoir"];
+
+                relation(around:${WATER_SEARCH_RADIUS},${lat},${lon})
+                    ["natural"="water"];
+
+                relation(around:${WATER_SEARCH_RADIUS},${lat},${lon})
+                    ["landuse"="reservoir"];
+            );
+
+            out geom;
+        `;
+
+        try {
+
+            const response = await fetch(
+                "https://overpass-api.de/api/interpreter",
+                {
+                    method: "POST",
+                    body: "data=" + encodeURIComponent(query)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            result.elements.forEach(element => {
+                allElements.set(
+                    `${element.type}/${element.id}`,
+                    element
+                );
+            });
+
+        } catch (error) {
+
+            console.error(
+                `OSM request failed for ${center.name}:`,
+                error
+            );
+
         }
-    );
 
-    if (!response.ok) {
-        throw new Error("OSM data could not be loaded");
     }
 
-    return await response.json();
+    return {
+        elements: Array.from(allElements.values())
+    };
+
 }
 
 
@@ -96,65 +163,59 @@ function convertWaterToGeoJSON(osmData) {
 
     osmData.elements.forEach(element => {
 
-        if (!element.geometry) return;
+        if (!element.geometry || !element.tags) return;
 
-        const tags = element.tags || {};
+        const tags = element.tags;
 
-        // Ignore unsupported water objects
-        const isWaterway = !!tags.waterway;
+        const coordinates = element.geometry.map(point => [
+            point.lon,
+            point.lat
+        ]);
 
-        const coordinates = element.geometry.map(
-            point => [point.lon, point.lat]
-        );
-
-        // RIVERS, STREAMS AND CANALS
-
-        if (isWaterway && coordinates.length >= 2) {
+        if (
+            tags.waterway &&
+            coordinates.length >= 2
+        ) {
 
             features.push({
                 type: "Feature",
-
                 properties: {
                     name: tags.name || "Unnamed waterway",
                     type: tags.waterway
                 },
-
                 geometry: {
                     type: "LineString",
-                    coordinates: coordinates
+                    coordinates
                 }
             });
 
         }
 
-        // LAKES AND RESERVOIRS
-
         else if (
-            !isWaterway &&
-            coordinates.length >= 4 &&
-            element.type === "way"
+            element.type === "way" &&
+            (
+                tags.natural === "water" ||
+                tags.landuse === "reservoir"
+            ) &&
+            coordinates.length >= 4
         ) {
 
             const first = coordinates[0];
             const last = coordinates[coordinates.length - 1];
 
-            // Close polygon
-
             if (
                 first[0] !== last[0] ||
                 first[1] !== last[1]
             ) {
-                coordinates.push(first);
+                coordinates.push([...first]);
             }
 
             features.push({
                 type: "Feature",
-
                 properties: {
                     name: tags.name || "Unnamed water body",
-                    type: tags.water || tags.natural || "water"
+                    type: tags.water || tags.natural || tags.landuse
                 },
-
                 geometry: {
                     type: "Polygon",
                     coordinates: [coordinates]
@@ -167,8 +228,9 @@ function convertWaterToGeoJSON(osmData) {
 
     return {
         type: "FeatureCollection",
-        features: features
+        features
     };
+
 }
 
 
@@ -184,25 +246,19 @@ function calculateWaterDistance(center, waterGeoJSON) {
     ]);
 
     let minimumDistance = Infinity;
-    let nearestWater = "Unknown";
+    let nearestWater = "No mapped water within 10 km";
 
     waterGeoJSON.features.forEach(feature => {
 
-        let distance;
-
         try {
+
+            let distance;
 
             if (feature.geometry.type === "LineString") {
 
-                const nearest = turf.nearestPointOnLine(
+                distance = turf.pointToLineDistance(
+                    point,
                     feature,
-                    point,
-                    { units: "kilometers" }
-                );
-
-                distance = turf.distance(
-                    point,
-                    nearest,
                     { units: "kilometers" }
                 );
 
@@ -222,34 +278,29 @@ function calculateWaterDistance(center, waterGeoJSON) {
             }
 
             if (
-                distance !== undefined &&
                 Number.isFinite(distance) &&
                 distance < minimumDistance
             ) {
 
                 minimumDistance = distance;
-
                 nearestWater = feature.properties.name;
 
             }
 
         } catch (error) {
 
-            console.warn("Could not calculate water distance:", error);
+            console.warn("Distance error:", error);
 
         }
 
     });
 
     return {
-
         distance: minimumDistance,
-
-        nearestWater: nearestWater
-
+        nearestWater
     };
-}
 
+}
 
 // ==========================================
 // 6. CREATE WATER LAYER
@@ -257,35 +308,36 @@ function calculateWaterDistance(center, waterGeoJSON) {
 
 function createWaterLayer(waterGeoJSON) {
 
-    waterLayer = L.geoJSON(waterGeoJSON, {
+    return L.geoJSON(waterGeoJSON, {
 
         style: function(feature) {
 
             if (feature.geometry.type === "Polygon") {
 
                 return {
-                    color: "#1677B8",
+                    color: "#005B96",
                     fillColor: "#45B8E8",
-                    fillOpacity: 0.4,
-                    weight: 1
+                    fillOpacity: 0.55,
+                    weight: 2
                 };
 
             }
 
             return {
-                color: "#1677B8",
-                weight: 2,
-                opacity: 0.9
+                color: "#0077B6",
+                weight: 3,
+                opacity: 1
             };
 
         },
 
         onEachFeature: function(feature, layer) {
 
-            layer.bindPopup(
-                `<strong>${feature.properties.name}</strong><br>
-                 Type: ${feature.properties.type}`
-            );
+            layer.bindPopup(`
+                <strong>${feature.properties.name}</strong>
+                <br>
+                Type: ${feature.properties.type}
+            `);
 
         }
 
@@ -311,51 +363,31 @@ function createBufferLayers() {
             center.longitude
         ];
 
-        // 1 KM BUFFER
-
         L.circle(coordinates, {
-
             radius: 1000,
-
             color: "#F5C542",
             fillColor: "#F5C542",
             fillOpacity: 0.10,
-
             weight: 1,
             dashArray: "5, 5"
-
         }).addTo(buffer1kmLayer);
 
-
-        // 5 KM BUFFER
-
         L.circle(coordinates, {
-
             radius: 5000,
-
             color: "#E58B35",
             fillColor: "#E58B35",
             fillOpacity: 0.06,
-
             weight: 1,
             dashArray: "5, 5"
-
         }).addTo(buffer5kmLayer);
 
-
-        // 10 KM BUFFER
-
         L.circle(coordinates, {
-
             radius: 10000,
-
             color: "#D9534F",
             fillColor: "#D9534F",
             fillOpacity: 0.04,
-
             weight: 1,
             dashArray: "5, 5"
-
         }).addTo(buffer10kmLayer);
 
     });
@@ -364,7 +396,7 @@ function createBufferLayers() {
 
 
 // ==========================================
-// 8. CREATE DATA CENTER POPUP
+// 8. CREATE POPUP
 // ==========================================
 
 function createPopupContent(center) {
@@ -378,7 +410,6 @@ function createPopupContent(center) {
         const distance = center.waterInfo.distance;
 
         waterHTML = `
-
             <p>
                 <strong>Nearest water body:</strong>
                 ${center.waterInfo.nearestWater}
@@ -392,46 +423,26 @@ function createPopupContent(center) {
                     : "No water data available"
                 }
             </p>
-
         `;
 
     }
 
     return `
-
         <div class="map-popup">
 
             <h3>${center.name}</h3>
 
-            <p>
-                <strong>Owner:</strong>
-                ${center.owner}
-            </p>
+            <p><strong>Owner:</strong> ${center.owner}</p>
 
-            <p>
-                <strong>Users:</strong>
-                ${center.users}
-            </p>
+            <p><strong>Users:</strong> ${center.users}</p>
 
-            <p>
-                <strong>Country:</strong>
-                ${center.country}
-            </p>
+            <p><strong>Country:</strong> ${center.country}</p>
 
-            <p>
-                <strong>Power consumption:</strong>
-                ${center.power}
-            </p>
+            <p><strong>Power consumption:</strong> ${center.power}</p>
 
-            <p>
-                <strong>H100 equivalents:</strong>
-                ${center.h100equ}
-            </p>
+            <p><strong>H100 equivalents:</strong> ${center.h100equ}</p>
 
-            <p>
-                <strong>Address:</strong>
-                ${center.address}
-            </p>
+            <p><strong>Address:</strong> ${center.address}</p>
 
             <hr>
 
@@ -440,7 +451,6 @@ function createPopupContent(center) {
             ${waterHTML}
 
         </div>
-
     `;
 
 }
@@ -457,23 +467,14 @@ function createDataCenterMarkers() {
     dataCenters.forEach(center => {
 
         const marker = L.circleMarker(
-
             [center.latitude, center.longitude],
-
             {
-
                 radius: 9,
-
                 color: "#174A72",
-
                 fillColor: "#2986C8",
-
                 fillOpacity: 0.85,
-
                 weight: 2
-
             }
-
         );
 
         marker.bindPopup(createPopupContent(center));
@@ -490,71 +491,88 @@ function createDataCenterMarkers() {
 
 
 // ==========================================
-// 10. INITIALIZE MAP
+// 10. FIT MAP TO ALL DATA CENTERS
+// ==========================================
+
+function fitAllDataCenters() {
+
+    const locations = dataCenters.map(center => [
+        center.latitude,
+        center.longitude
+    ]);
+
+    if (locations.length === 1) {
+
+        map.setView(locations[0], 8);
+
+    } else {
+
+        map.fitBounds(
+            L.latLngBounds(locations),
+            {
+                padding: [40, 40],
+                maxZoom: 7
+            }
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// 11. INITIALIZE MAP
 // ==========================================
 
 export async function initializeMap() {
 
     map = L.map("map", {
-
         center: initialCenter,
-
         zoom: initialZoom,
-
         minZoom: 2
-
     });
 
-
-    // OPENSTREETMAP BASEMAP
+    // OpenStreetMap background
 
     L.tileLayer(
-
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-
         {
-
             attribution: "&copy; OpenStreetMap contributors"
-
         }
-
     ).addTo(map);
 
-
-    // DATA CENTER MARKERS
+    // Data center markers
 
     createDataCenterMarkers();
 
-
-    // BUFFER LAYERS
+    // Buffer layers
 
     createBufferLayers();
 
+    // Initialize empty water layer
 
-    // LOAD OSM WATER DATA
+    waterLayer = L.layerGroup();
+
+    // Load water data
 
     try {
 
-        console.log("Loading water data from OSM...");
+        console.log("Loading OSM water data...");
 
         const osmData = await loadWaterData();
 
         const waterGeoJSON = convertWaterToGeoJSON(osmData);
+
+        waterLayer = createWaterLayer(waterGeoJSON);
+
+        waterLayer.addTo(map);
 
         console.log(
             "Water features loaded:",
             waterGeoJSON.features.length
         );
 
-
-        // CREATE WATER LAYER
-
-        createWaterLayer(waterGeoJSON);
-
-        waterLayer.addTo(map);
-
-
-        // CALCULATE WATER DISTANCE
+        // Calculate water distances
 
         dataCenters.forEach(center => {
 
@@ -566,30 +584,22 @@ export async function initializeMap() {
             const marker = markerReferences.get(center.name);
 
             if (marker) {
-
                 marker.setPopupContent(
                     createPopupContent(center)
                 );
-
             }
+
+            console.log(center.name, center.waterInfo);
 
         });
 
+    } catch (error) {
 
-        console.log("Water proximity calculation completed.");
-
-    }
-
-    catch (error) {
-
-        console.error("Error loading water data:", error);
+        console.error("Water loading failed:", error);
 
     }
 
-
-    // ==========================================
-    // 11. LAYER CONTROL
-    // ==========================================
+    // Layer control
 
     const overlayMaps = {
 
@@ -606,35 +616,22 @@ export async function initializeMap() {
     };
 
     L.control.layers(
-
         null,
-
         overlayMaps,
-
         { collapsed: false }
-
     ).addTo(map);
 
-
-    // ==========================================
-    // 12. MAP LEGEND
-    // ==========================================
+    // Legend
 
     const legend = L.control({
-
         position: "bottomright"
-
     });
 
     legend.onAdd = function() {
 
-        const div = L.DomUtil.create(
-            "div",
-            "map-legend"
-        );
+        const div = L.DomUtil.create("div", "map-legend");
 
         div.innerHTML = `
-
             <h4>Map Legend</h4>
 
             <p>
@@ -654,7 +651,7 @@ export async function initializeMap() {
                     display:inline-block;
                     width:18px;
                     height:3px;
-                    background:#1677B8;
+                    background:#0077B6;
                     margin-right:6px;">
                 </span>
                 Rivers and Streams
@@ -682,7 +679,6 @@ export async function initializeMap() {
             <p style="color:#D9534F;">
                 - - - 10 km Buffer
             </p>
-
         `;
 
         return div;
@@ -691,6 +687,15 @@ export async function initializeMap() {
 
     legend.addTo(map);
 
+    // Show all Data Centers
+
+    fitAllDataCenters();
+
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 100);
+
+    console.log("Map initialized successfully.");
 
     return dataCenters.length;
 
@@ -698,18 +703,13 @@ export async function initializeMap() {
 
 
 // ==========================================
-// 13. RESET MAP
+// 12. RESET MAP
 // ==========================================
 
 export function resetMap() {
 
     if (map) {
-
-        map.setView(
-            initialCenter,
-            initialZoom
-        );
-
+        fitAllDataCenters();
     }
 
 }
