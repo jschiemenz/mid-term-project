@@ -10,20 +10,17 @@ basic framework of our website
 
     <title>Data Centers – Interactive Story Map</title>
 
-   <!-- Leaflet CSS -->
-<link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
-
-<!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- Turf.js -->
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
 
     <!-- Project CSS -->
     <link rel="stylesheet" href="src/css/style.css">
+
+    <!-- Turf.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
 
 </head>
 
@@ -47,9 +44,9 @@ basic framework of our website
     </header>
 
 
-    <!-- INTRODUCTION -->
     <main>
 
+        <!-- INTRODUCTION -->
         <section id="introduction" class="content-section">
 
             <h2>Introduction</h2>
@@ -81,7 +78,6 @@ basic framework of our website
                 <button id="reset-map">Reset Map</button>
             </div>
 
-            <!-- IMPORTANT: Only ONE map container -->
             <div id="map"></div>
 
             <div class="legend">
@@ -142,10 +138,10 @@ basic framework of our website
     </footer>
 
 
-    <!-- LEAFLET JAVASCRIPT: LOAD ONLY ONCE -->
+    <!-- Leaflet JS: LOAD ONLY ONCE -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- PROJECT JAVASCRIPT -->
+    <!-- Project JavaScript -->
     <script type="module" src="src/js/story.js"></script>
 
 </body>
