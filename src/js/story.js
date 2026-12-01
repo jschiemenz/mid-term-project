@@ -14,38 +14,51 @@ import {
 // 1. INITIALIZE STORY MAP
 // ==========================================
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
 
-    const numberOfLocations = initializeMap();
+    try {
+
+        // Initialize map and wait for completion
+        const numberOfLocations = await initializeMap();
 
 
-    // ==========================================
-    // 2. UPDATE LOCATION COUNT
-    // ==========================================
+        // ==========================================
+        // 2. UPDATE LOCATION COUNT
+        // ==========================================
 
-    const locationCount = document.getElementById(
-        'location-count'
-    );
+        const locationCount = document.getElementById(
+            'location-count'
+        );
 
-    if (locationCount) {
+        if (locationCount) {
 
-        locationCount.textContent =
-            `Data centers displayed: ${numberOfLocations}`;
+            locationCount.textContent =
+                `Data centers displayed: ${numberOfLocations}`;
+
+        }
+
+
+        // ==========================================
+        // 3. RESET MAP BUTTON
+        // ==========================================
+
+        const resetButton = document.getElementById('reset-map');
+
+        if (resetButton) {
+
+            resetButton.addEventListener('click', function() {
+
+                resetMap();
+
+            });
+
+        }
 
     }
 
+    catch (error) {
 
-    // ==========================================
-    // 3. RESET MAP BUTTON
-    // ==========================================
-
-    const resetButton = document.getElementById('reset-map');
-
-    if (resetButton) {
-
-        resetButton.addEventListener('click', function() {
-            resetMap();
-        });
+        console.error('Error initializing story map:', error);
 
     }
 
