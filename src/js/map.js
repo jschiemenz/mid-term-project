@@ -1,5 +1,4 @@
 
-
 /*
 INTERACTIVE STORY MAP
 Data Centers & Natural Resources
@@ -714,3 +713,4 @@ export function resetMap() {
     }
 
 }
+
