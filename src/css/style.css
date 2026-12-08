@@ -1,35 +1,149 @@
 
 
-    #map {
-        width: 100%;
-        height: 600px;
-        min-height: 400px;
-    }
+   
+/* =================================
+   GENERAL PAGE DESIGN
+================================= */
 
-    .map-legend {
-        background: white;
-        padding: 12px 16px;
-        border-radius: 6px;
-        box-shadow: 0 1px 5px rgba(0,0,0,0.3);
-        line-height: 1.6;
-        font-size: 12px;
-    }
+* {
+    box-sizing: border-box;
+}
 
-    .map-legend h4 {
-        margin: 0 0 8px 0;
-        font-size: 14px;
-    }
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #0b0c0b;
+    background-color: #ffffff;
+}
 
-    .map-popup h3 {
-        margin-top: 0;
-        color: #174A72;
-    }
 
-    .map-popup h4 {
-        color: #1677B8;
-    }
+/* =================================
+   MAIN HEADING / HERO
+================================= */
 
-/* GENERAL CONTENT DESIGN */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #e5e9e2;
+}
+
+.subtitle {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #882a2a;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 110px);
+    font-weight: 600;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin: 0;
+    color: #111111;
+}
+
+.hero-description {
+    font-size: 20px;
+    color: #4B5563;
+    margin: 25px 0 35px;
+}
+
+.scroll-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #4b111e;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.scroll-button:hover {
+    background-color: #882a2a;
+}
+
+
+/* =================================
+   MAP APPEARANCE
+================================= */
+
+#map {
+    width: 100%;
+    height: 100%;
+    border: 2px solid black;
+}
+
+
+/* MAP LEGEND */
+
+.map-legend {
+    background: white;
+    padding: 12px 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+.map-legend h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+
+/* MAP POPUPS */
+
+.map-popup h3 {
+    margin-top: 0;
+    color: #174A72;
+}
+
+.map-popup h4 {
+    color: #1677B8;
+}
+
+
+/* MAP OVERLAY AND CONTROLS */
+
+.map-overlay {
+    position: absolute;
+    z-index: 1000;
+    bottom: 20px;
+    left: 20px;
+    padding: 8px;
+    width: 120px;
+    background: rgba(244, 238, 238, 0.94);
+    border: 1.5px solid black;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+}
+
+#reset-map {
+    background-color: #174A72;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+#reset-map:hover {
+    background-color: #1677B8;
+}
+
+
+/* =================================
+   ADDITIONAL CONTENT SECTIONS
+================================= */
 
 .content-section {
     max-width: 1200px;
@@ -52,35 +166,44 @@
     line-height: 1.7;
 }
 
-/* MAP LEGEND */
 
-.legend {
-    background: #ffffff;
-    padding: 15px 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    margin-top: 20px;
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    padding: 25px 20px;
+    text-align: center;
+    background-color: #e5e9e2;
+    color: #4B5563;
+    font-size: 13px;
 }
 
-.legend h3 {
-    color: #174A72;
-    margin-top: 0;
+
+/* =================================
+   GENERAL MOBILE STYLING
+================================= */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .content-section {
+        margin: 25px 15px;
+        padding: 22px;
+    }
+
+    .map-overlay {
+        left: 10px;
+        bottom: 10px;
+        padding: 8px;
+        width: 120px;
+    }
+
 }
-
-/* RESET MAP BUTTON */
-
-#reset-map {
-    background-color: #174A72;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.3s;
-}
-
-#reset-map:hover {
-    background-color: #1677B8;
-}
-
