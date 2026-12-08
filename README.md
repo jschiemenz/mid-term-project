@@ -7,19 +7,7 @@ idea behind the story map:
 file explanation: 
 - index.html: general framework of the website, main file that connects all the different files 
 - style.css: design of the story map 
-- data.js: focusses on the geojson data 
 - map.js: actual creation of the story map itself 
 - story.js: connects data with map functionality 
-
-
---- Jette --- 
-Creation of the map: 
-  1. Map Initialization
-  2. Base Maps
-  3. Data
-  4. Markers and popups
-  5. Layer controls 
-
----
 
 
