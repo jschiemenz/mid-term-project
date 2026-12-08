@@ -42,9 +42,9 @@
     bottom: 20px;
     left: 20px;
 
-    padding: 12px;
-    width: 220px;
-    max-width: 220px;
+    padding: 8px;
+    width: 100px;
+    max-width: 100px;
 
     background: rgba(244, 238, 238, 0.94);
     border: 1.5px solid black;

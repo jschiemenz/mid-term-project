@@ -63,8 +63,13 @@ const dataCenters = [
 
 const WATER_SEARCH_RADIUS = 10000;
 
-const initialCenter = [38, -92];
+const initialCenter = [39, -98];
 const initialZoom = 4;
+
+const usBounds = L.latLngBounds(
+    [24.3, -125.0],
+    [49.5, -66.5]
+);
 
 let map;
 let dataCenterLayer;
@@ -75,7 +80,81 @@ let buffer10kmLayer;
 
 const markerReferences = new Map();
 
+// ==========================================
+// 3. LOAD US AREA OF INTEREST
+// ==========================================
 
+async function loadUSBoundary() {
+
+    const response = await fetch("./data/geoBoundaries-USA-ADM1_simplified.geojson");
+
+    if (!response.ok) {
+        throw new Error("Could not load US boundary GeoJSON");
+    }
+
+    const usGeoJSON = await response.json();
+
+    return usGeoJSON;
+}
+
+// ==========================================
+// 4. CREATE US MAP MASK
+// ==========================================
+
+function createUSMask(usGeoJSON) {
+
+    // Combine the boundary features if necessary
+    let usFeature;
+
+    if (usGeoJSON.type === "FeatureCollection") {
+        usFeature = usGeoJSON.features.length === 1
+            ? usGeoJSON.features[0]
+            : turf.union(usGeoJSON);
+    } else if (usGeoJSON.type === "Feature") {
+        usFeature = usGeoJSON;
+    } else {
+        usFeature = turf.feature(usGeoJSON);
+    }
+
+    // Create a polygon covering the map
+    const worldPolygon = turf.polygon([[
+        [-180, -85],
+        [180, -85],
+        [180, 85],
+        [-180, 85],
+        [-180, -85]
+    ]]);
+
+    // Remove the US area from the world polygon
+    const outsideUS = turf.difference(
+        turf.featureCollection([
+            worldPolygon,
+            usFeature
+        ])
+    );
+
+    // Draw the area outside the US
+    if (outsideUS) {
+        L.geoJSON(outsideUS, {
+            style: {
+                stroke: false,
+                fillColor: "#e5e9e2",
+                fillOpacity: 0.65
+            },
+            interactive: false
+        }).addTo(map);
+    }
+
+    // Draw the US boundary on top of the mask
+    L.geoJSON(usFeature, {
+        style: {
+            color: "#4b111e",
+            weight: 2,
+            fillOpacity: 0
+        },
+        interactive: false
+    }).addTo(map);
+}
 // ==========================================
 // 3. LOAD WATER DATA FROM OSM
 // ==========================================
@@ -527,10 +606,12 @@ function fitAllDataCenters() {
 export async function initializeMap() {
 
     map = L.map("map", {
-        center: initialCenter,
-        zoom: initialZoom,
-        minZoom: 2
-    });
+    center: initialCenter,
+    zoom: initialZoom,
+    minZoom: 3,
+    maxBounds: usBounds,
+    maxBoundsViscosity: 1
+});
 
     // OpenStreetMap background
 
@@ -540,6 +621,11 @@ export async function initializeMap() {
             attribution: "&copy; OpenStreetMap contributors"
         }
     ).addTo(map);
+
+    // Load and display the contiguous US boundary
+const usGeoJSON = await loadUSBoundary();
+
+createUSMask(usGeoJSON);
 
     // Data center markers
 
@@ -689,8 +775,9 @@ export async function initializeMap() {
 
     // Show all Data Centers
 
-    fitAllDataCenters();
-
+   map.fitBounds(usBounds, {
+    padding: [20, 20]
+});
     setTimeout(() => {
         map.invalidateSize();
     }, 100);
@@ -709,8 +796,9 @@ export async function initializeMap() {
 export function resetMap() {
 
     if (map) {
-        fitAllDataCenters();
+        map.fitBounds(usBounds, {
+            padding: [20, 20]
+        });
     }
 
 }
-
