@@ -1,5 +1,3 @@
-basic framework of our website 
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -18,6 +16,7 @@ basic framework of our website
 
     <!-- Project CSS -->
     <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/story.css">
 
     <!-- Turf.js -->
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
@@ -26,7 +25,7 @@ basic framework of our website
 
 <body>
 
-    <!-- HEADER -->
+    <!-- HERO -->
     <header class="hero">
 
         <p class="subtitle">INTERACTIVE GIS STORY MAP</p>
@@ -37,7 +36,7 @@ basic framework of our website
             Exploring the Geography of Digital Infrastructure
         </p>
 
-        <a href="#introduction" class="scroll-button">
+        <a href="#story" class="scroll-button">
             Explore the Story ↓
         </a>
 
@@ -46,63 +45,176 @@ basic framework of our website
 
     <main>
 
-        <!-- INTRODUCTION -->
-        <section id="introduction" class="content-section">
+        <!-- SCROLLYTELLING SECTION -->
+        <section id="story" class="story-layout">
 
-            <h2>Introduction</h2>
+            <!-- STICKY MAP -->
+            <aside class="map-panel">
 
-            <p>
-                Data centers are essential components of modern
-                digital infrastructure. They store, process and
-                distribute enormous amounts of data.
+                <div id="map"></div>
 
-                This story map explores their geographical
-                distribution and spatial patterns.
-            </p>
+                <!-- MAP INFORMATION -->
+                <div class="map-overlay">
+
+                    <p class="map-label">
+                        EXPLORING THE CLOUD
+                    </p>
+
+                    <h2 id="map-caption">
+                        Data Center Locations
+                    </h2>
+
+                    <!-- MAP CONTROLS -->
+                    <div class="map-controls">
+                        <button id="reset-map">
+                            Reset Map
+                        </button>
+                    </div>
+
+                    <!-- LEGEND -->
+                    <div class="legend">
+
+                        <h3>Map Legend</h3>
+
+                        <p>
+                            <span class="legend-dot"></span>
+                            Data Center Location
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- SCROLLING NARRATIVE -->
+            <article class="story-content">
+
+
+                <!-- CHAPTER 01 -->
+                <section
+                    class="chapter"
+                    id="introduction"
+                    data-chapter="0">
+
+                    <span class="chapter-number">
+                        01 / INTRODUCTION
+                    </span>
+
+                    <h2>The Invisible Cloud</h2>
+
+                    <p>
+                        We use digital technologies every day.
+                        From social media to artificial intelligence,
+                        our lives increasingly depend on digital
+                        infrastructure.
+                    </p>
+
+                    <p>
+                        But where is the cloud actually located?
+                        Behind every digital service are physical
+                        buildings called data centers.
+                    </p>
+
+                </section>
+
+
+                <!-- CHAPTER 02 -->
+                <section
+                    class="chapter"
+                    id="land"
+                    data-chapter="1">
+
+                    <span class="chapter-number">
+                        02 / SPATIAL EVIDENCE
+                    </span>
+
+                    <h2>The Land Beneath the Cloud</h2>
+
+                    <p>
+                        Data centers require large areas of land
+                        for buildings, infrastructure and
+                        electricity connections.
+                    </p>
+
+                    <p>
+                        Their expansion can transform rural
+                        landscapes and influence surrounding
+                        land use.
+                    </p>
+
+                </section>
+
+
+                <!-- CHAPTER 03 -->
+                <section
+                    class="chapter"
+                    id="resources"
+                    data-chapter="2">
+
+                    <span class="chapter-number">
+                        03 / SPATIAL EVIDENCE
+                    </span>
+
+                    <h2>The Resources Behind the Cloud</h2>
+
+                    <p>
+                        Digital infrastructure depends on
+                        natural resources, especially water
+                        and electricity.
+                    </p>
+
+                    <p>
+                        Cooling systems and energy demand
+                        connect data centers to the surrounding
+                        natural environment.
+                    </p>
+
+                </section>
+
+
+                <!-- CHAPTER 04 -->
+                <section
+                    class="chapter"
+                    id="conclusion"
+                    data-chapter="3">
+
+                    <span class="chapter-number">
+                        04 / CRITICAL CONCLUSION
+                    </span>
+
+                    <h2>Who Pays for the Cloud?</h2>
+
+                    <p>
+                        Data centers support economic development
+                        and digital connectivity, but their
+                        expansion also creates environmental
+                        challenges.
+                    </p>
+
+                    <p>
+                        Can digital growth coexist with the
+                        protection of natural resources?
+                    </p>
+
+                </section>
+
+
+            </article>
 
         </section>
 
 
-        <!-- MAP -->
-        <section id="map-section" class="content-section">
-
-            <h2>Explore the Data Centers</h2>
-
-            <p>
-                Explore the geographical distribution of data
-                centers using the interactive map.
-                Click on individual locations to discover more.
-            </p>
-
-            <div class="map-controls">
-                <button id="reset-map">Reset Map</button>
-            </div>
-
-            <div id="map"></div>
-
-            <div class="legend">
-
-                <h3>Map Legend</h3>
-
-                <p>
-                    <span class="legend-dot"></span>
-                    Data Center Location
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- ANALYSIS -->
+        <!-- SPATIAL ANALYSIS / STATISTICS -->
         <section id="analysis" class="content-section">
 
-            <h2>Spatial Patterns</h2>
+            <h2>Spatial Analysis</h2>
 
             <p>
-                Which regions have the highest concentration
-                of data centers? What geographical patterns
-                can be identified?
+                Explore the geographical patterns and
+                environmental implications of data center
+                expansion.
             </p>
 
             <p id="location-count">
@@ -112,14 +224,15 @@ basic framework of our website
         </section>
 
 
-        <!-- CONCLUSION -->
-        <section id="conclusion" class="content-section">
+        <!-- FINAL CONCLUSION -->
+        <section id="final-conclusion" class="content-section">
 
             <h2>Conclusion</h2>
 
             <p>
-                This section will present the main findings
-                and conclusions of the spatial analysis.
+                Digital transformation is not only a
+                technological process. It is also a spatial
+                and environmental transformation.
             </p>
 
         </section>
@@ -138,7 +251,7 @@ basic framework of our website
     </footer>
 
 
-    <!-- Leaflet JS: LOAD ONLY ONCE -->
+    <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <!-- Project JavaScript -->

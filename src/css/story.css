@@ -1,0 +1,189 @@
+
+/* =================================
+   SCROLLYTELLING LAYOUT
+================================= */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: start;
+    position: relative;
+}
+
+
+/* =================================
+   STICKY MAP
+================================= */
+
+.map-panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #e5e9e2;
+    grid-column: 2;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    border: 2px solid black;
+    box-sizing: border-box;
+}
+
+
+/* =================================
+   MAP OVERLAY
+================================= */
+
+.map-overlay {
+    position: absolute;
+    z-index: 1000;
+    bottom: 20px;
+    left: 20px;
+
+    padding: 12px;
+    width: 220px;
+    max-width: 220px;
+
+    background: rgba(244, 238, 238, 0.94);
+    border: 1.5px solid black;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.map-label {
+    font-family: system-ui, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #0c0e0b;
+}
+
+.map-overlay h2 {
+    font-family: system-ui, sans-serif;
+    font-size: 20px;
+    margin: 10px 0;
+    margin-top: 20px;
+}
+
+
+/* =================================
+   STORY CONTENT
+================================= */
+
+.story-content {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0 35px;
+}
+
+
+/* =================================
+   CHAPTERS
+================================= */
+
+.chapter {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 60px 20px;
+    border-bottom: 3px solid #4b111e;
+
+    opacity: 0.7;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+/* ACTIVE CHAPTER */
+
+.chapter.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =================================
+   TYPOGRAPHY
+================================= */
+
+.chapter-number {
+    font-family: system-ui, sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #882a2a;
+}
+
+.chapter h2 {
+    font-family: system-ui, sans-serif;
+    color: #060606;
+    font-size: clamp(32px, 4vw, 55px);
+    line-height: 1.1;
+    font-weight: 500;
+
+    margin: 25px 0;
+
+}
+
+.chapter p {
+    font-family: system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #0b0c0b;
+
+    max-width: 450px;
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+    .story-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .map-panel {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 40vh;
+        z-index: 20;
+    }
+
+    .map-overlay {
+        left: 10px;
+        bottom: 10px;
+        padding: 10px;
+    }
+
+    .map-overlay h2 {
+        font-size: 15px;
+    }
+
+    .story-content {
+        padding: 0 20px;
+    }
+
+    .chapter {
+        min-height: 75vh;
+        padding: 50px 5px;
+    }
+
+    .chapter h2 {
+        font-size: 36px;
+    }
+
+}
