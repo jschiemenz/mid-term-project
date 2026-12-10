@@ -1,508 +1,207 @@
 
-/* ============================================
-   DATA CENTERS & NATURAL RESOURCES
-   MIDTERM PROJECT
-   Introduction to GIS and Digital Geographies
-   Unified Blue Visual Design
-============================================ */
-
-
-/* ============================================
-   1. GENERAL DESIGN
-============================================ */
-
-:root {
-    --navy: #102D46;
-    --deep-blue: #174A72;
-    --blue: #1677B8;
-    --light-blue: #55A6D1;
-    --pale-blue: #DCEAF5;
-
-    --background: #F4F7FA;
-    --surface: #FFFFFF;
-    --border: #DCE5ED;
-
-    --text: #25364A;
-    --muted: #526477;
-
-    --shadow: 0 5px 22px rgba(20, 50, 80, 0.07);
-    --shadow-hover: 0 9px 28px rgba(20, 50, 80, 0.12);
-
-    --radius: 14px;
-}
+/* =================================
+   GENERAL PAGE DESIGN
+================================= */
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     margin: 0;
-    padding: 0;
-    font-family: 'Inter', 'Segoe UI', system-ui, Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.7;
-}
-
-img {
-    max-width: 100%;
-}
-
-a {
-    transition: color 0.2s ease;
-}
-
-button {
-    font-family: inherit;
+    font-family: system-ui, sans-serif;
+    color: #0b0c0b;
+    background-color: #ffffff;
 }
 
 
-/* ============================================
-   2. HEADER / HERO SECTION
-============================================ */
+/* =================================
+   MAIN HEADING / HERO
+================================= */
 
-header,
 .hero {
-    min-height: 85vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-
-    padding: 85px 8%;
-
-    background: linear-gradient(
-        135deg,
-        #102D46 0%,
-        #174A72 55%,
-        #1677B8 100%
-    );
-
-    color: white;
-    text-align: left;
-    position: relative;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #e5e9e2;
 }
 
-.hero .subtitle,
 .subtitle {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: bold;
     letter-spacing: 3px;
-    color: #A9D7EF;
+    color: #882a2a;
     margin-bottom: 20px;
 }
 
-header h1,
 .hero h1 {
-    color: white;
-    font-size: clamp(40px, 5vw, 66px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    line-height: 1.1;
-    margin: 20px 0;
+    font-size: clamp(55px, 10vw, 110px);
+    font-weight: 600;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin: 0;
+    color: #111111;
 }
 
-header p,
-.hero p,
 .hero-description {
-    color: #DCEAF5;
-    font-size: 19px;
-    max-width: 700px;
-    line-height: 1.7;
-    margin: 20px 0 30px;
+    font-size: 20px;
+    color: #4B5563;
+    margin: 25px 0 35px;
 }
 
-header a,
-.hero a,
 .scroll-button {
     display: inline-block;
-    margin-top: 20px;
-    padding: 13px 26px;
-
-    background: white;
-    color: var(--deep-blue);
-
+    padding: 12px 24px;
+    background-color: #4b111e;
+    color: white;
     text-decoration: none;
-    border-radius: 8px;
-    font-weight: 700;
-
-    transition: all 0.3s ease;
+    border-radius: 5px;
+    transition: background-color 0.3s;
 }
 
-header a:hover,
-.hero a:hover,
 .scroll-button:hover {
-    background: var(--pale-blue);
-    color: var(--navy);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    background-color: #882a2a;
 }
 
 
-/* ============================================
-   3. CONTENT SECTIONS
-============================================ */
-
-.content-section {
-    max-width: 1250px;
-    margin: 45px auto;
-    padding: 40px;
-
-    background: var(--surface);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(220, 229, 237, 0.7);
-
-    transition: box-shadow 0.3s ease;
-}
-
-.content-section:hover {
-    box-shadow: var(--shadow-hover);
-}
-
-.content-section h2 {
-    color: var(--deep-blue);
-    font-size: 28px;
-    font-weight: 700;
-    margin-top: 0;
-    margin-bottom: 18px;
-    letter-spacing: -0.5px;
-}
-
-.content-section h3 {
-    color: var(--blue);
-    font-size: 21px;
-}
-
-.content-section p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-
-/* ============================================
-   4. INTERACTIVE MAP
-============================================ */
+/* =================================
+   MAP APPEARANCE
+================================= */
 
 #map {
     width: 100%;
-    height: 600px;
-    min-height: 400px;
-
-    border-radius: 14px;
-    overflow: hidden;
-
-    border: 1px solid var(--border);
-
-    box-shadow: 0 5px 20px rgba(16, 45, 70, 0.10);
-
-    position: relative;
-    z-index: 1;
-
-    transition: box-shadow 0.3s ease;
-}
-
-#map:hover {
-    box-shadow: 0 8px 26px rgba(16, 45, 70, 0.14);
+    height: 100%;
+    border: 2px solid black;
 }
 
 
-/* ============================================
-   5. MAP LEGENDS
-============================================ */
+/* MAP LEGEND */
 
-.map-legend,
-.legend,
-.water-availability-legend {
-    background: rgba(255, 255, 255, 0.97);
-    padding: 16px 20px;
-    border-radius: 11px;
-
-    box-shadow: 0 4px 16px rgba(16, 45, 70, 0.12);
-
-    border: 1px solid var(--border);
-
-    line-height: 1.8;
-    font-size: 13px;
-    color: #34495E;
+.map-legend {
+    background: white;
+    padding: 12px 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+    line-height: 1.6;
+    font-size: 12px;
 }
 
-.map-legend h4,
-.legend h3,
-.water-availability-legend h4 {
-    margin: 0 0 10px;
-    color: var(--deep-blue);
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.water-availability-legend {
-    min-width: 190px;
-}
-
-.water-level {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 7px 0;
-}
-
-.water-color {
-    width: 25px;
-    height: 17px;
-    border: 1px solid #CBD5E1;
-    border-radius: 4px;
-    flex-shrink: 0;
-}
-
-.water-very-low {
-    background: #EAF6FC;
-}
-
-.water-low {
-    background: #A9D7EF;
-}
-
-.water-moderate {
-    background: #438FC5;
-}
-
-.water-high {
-    background: #104B83;
-}
-
-
-/* ============================================
-   6. MAP POPUPS
-============================================ */
-
-.map-popup {
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-    min-width: 200px;
-    color: #34495E;
-}
-
-.map-popup h3 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    color: var(--deep-blue);
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.map-popup h4 {
-    color: var(--blue);
-    margin-bottom: 5px;
+.map-legend h4 {
+    margin: 0 0 8px;
     font-size: 14px;
 }
 
-.map-popup p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--muted);
-    margin: 5px 0;
+
+/* MAP POPUPS */
+
+.map-popup h3 {
+    margin-top: 0;
+    color: #174A72;
+}
+
+.map-popup h4 {
+    color: #1677B8;
 }
 
 
-/* ============================================
-   7. MAP OVERLAY AND CONTROLS
-============================================ */
+/* MAP OVERLAY AND CONTROLS */
 
 .map-overlay {
     position: absolute;
     z-index: 1000;
     bottom: 20px;
     left: 20px;
-
-    padding: 10px;
-    width: 150px;
-
-    background: rgba(255, 255, 255, 0.97);
-    border: 1px solid var(--border);
-
-    box-shadow: 0 4px 16px rgba(16, 45, 70, 0.12);
-    border-radius: 10px;
+    padding: 8px;
+    width: 120px;
+    background: rgba(244, 238, 238, 0.94);
+    border: 1.5px solid black;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
 }
 
 #reset-map {
-    background: var(--deep-blue);
+    background-color: #174A72;
     color: white;
-
     border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-
+    padding: 10px 12px;
+    border-radius: 6px;
     cursor: pointer;
-
     font-size: 14px;
-    font-weight: 600;
-
-    transition: all 0.3s ease;
-    margin-bottom: 20px;
+    transition: background-color 0.3s;
 }
 
 #reset-map:hover {
-    background: var(--blue);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 14px rgba(23, 74, 114, 0.22);
-}
-
-#reset-map:active {
-    transform: translateY(0);
+    background-color: #1677B8;
 }
 
 
-/* ============================================
-   8. LEAFLET CONTROLS
-============================================ */
+/* =================================
+   ADDITIONAL CONTENT SECTIONS
+================================= */
 
-.leaflet-control-zoom {
-    border: none !important;
-    box-shadow: 0 3px 12px rgba(16, 45, 70, 0.15) !important;
-}
-
-.leaflet-control-zoom a {
-    background: white !important;
-    color: var(--deep-blue) !important;
-    border-bottom: 1px solid var(--border) !important;
-    transition: all 0.2s ease;
-}
-
-.leaflet-control-zoom a:hover {
-    background: var(--pale-blue) !important;
-    color: var(--blue) !important;
-}
-
-.leaflet-control-attribution {
-    background: rgba(255,255,255,0.88) !important;
-    color: var(--muted) !important;
-    font-size: 10px !important;
-}
-
-.leaflet-popup-content-wrapper {
+.content-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #f6ebeb;
     border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(16, 45, 70, 0.16);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
-.leaflet-popup-tip {
-    background: white;
+.content-section h2 {
+    color: #174A72;
+    font-size: 26px;
+    margin-bottom: 15px;
 }
 
-.leaflet-popup-close-button {
-    color: var(--muted) !important;
+.content-section p {
+    color: #4B5563;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.leaflet-popup-close-button:hover {
-    color: var(--blue) !important;
-}
 
+/* =================================
+   FOOTER
+================================= */
 
-/* ============================================
-   9. FOOTER
-============================================ */
-
-footer,
-.site-footer {
-    background: var(--navy);
-    color: white;
-
+footer {
+    padding: 25px 20px;
     text-align: center;
-
-    padding: 45px 20px;
-    margin-top: 60px;
-}
-
-.site-footer h3,
-footer h3 {
-    color: white;
-    font-size: 23px;
-    letter-spacing: 2px;
-    margin: 0 0 8px;
-}
-
-.site-footer .project-type {
-    color: #A9D7EF;
+    background-color: #e5e9e2;
+    color: #4B5563;
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin: 5px 0 15px;
-}
-
-.site-footer p,
-footer p {
-    color: #DCEAF5;
-    font-size: 14px;
-}
-
-.site-footer span {
-    display: block;
-    color: #A9C6DC;
-    font-size: 12px;
-    margin-top: 15px;
 }
 
 
-/* ============================================
-   10. RESPONSIVE DESIGN
-============================================ */
+/* =================================
+   GENERAL MOBILE STYLING
+================================= */
 
 @media (max-width: 768px) {
 
-    header,
-    .hero {
-        min-height: 70vh;
-        padding: 60px 25px;
-    }
-
-    header h1,
     .hero h1 {
-        font-size: 38px;
         letter-spacing: -1px;
     }
 
-    header p,
-    .hero p,
     .hero-description {
-        font-size: 16px;
+        font-size: 17px;
     }
 
     .content-section {
-        margin: 20px 12px;
-        padding: 24px 20px;
-    }
-
-    .content-section h2 {
-        font-size: 23px;
-    }
-
-    #map {
-        height: 450px;
-        min-height: 350px;
-        border-radius: 10px;
+        margin: 25px 15px;
+        padding: 22px;
     }
 
     .map-overlay {
         left: 10px;
         bottom: 10px;
         padding: 8px;
-        width: 130px;
+        width: 120px;
     }
 
-    .water-availability-legend,
-    .map-legend,
-    .legend {
-        font-size: 12px;
-        padding: 12px 14px;
-    }
-
-    .site-footer,
-    footer {
-        padding: 35px 15px;
-    }
 }

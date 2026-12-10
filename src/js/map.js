@@ -599,6 +599,7 @@ function fitAllDataCenters() {
 }
 
 
+
 // ==========================================
 // MAJOR LAKES AND RESERVOIRS
 // ==========================================
@@ -723,7 +724,7 @@ export async function initializeMap() {
         }
     ).addTo(map);
 
-    // Load and display the contiguous US boundary
+    // Load and display the US boundary
 const usGeoJSON = await loadUSBoundary();
 
 createUSMask(usGeoJSON);
