@@ -600,6 +600,107 @@ function fitAllDataCenters() {
 
 
 // ==========================================
+// MAJOR LAKES AND RESERVOIRS
+// ==========================================
+
+async function loadMajorWaterBodies() {
+
+    const response = await fetch(
+        "./data/major-water-bodies.geojson"
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load major water bodies");
+    }
+
+    return await response.json();
+}
+
+
+function createMajorWaterLayer(waterGeoJSON) {
+
+    return L.geoJSON(waterGeoJSON, {
+
+        style: {
+            color: "#004B78",
+            weight: 1.5,
+            fillColor: "#168BD2",
+            fillOpacity: 0.75
+        },
+
+        onEachFeature: function(feature, layer) {
+
+            const name = feature.properties.NAME || "Unnamed water body";
+            const type = feature.properties.FEATURE || "Water body";
+            const area = feature.properties.SQMI;
+
+            layer.bindPopup(`
+                <strong>${name}</strong><br>
+                Type: ${type}<br>
+                Area: ${area} square miles
+            `);
+        }
+    });
+}
+
+// ==========================================
+// 6C. LOAD AND CREATE MAJOR RIVERS
+// ==========================================
+
+async function loadMajorRivers() {
+
+    const url =
+        "https://services.arcgis.com/o6oETlrWetREI1A2/ArcGIS/rest/services/us_rivers/FeatureServer/0/query" +
+        "?where=1%3D1" +
+        "&outFields=NAME%2CSYSTEM%2CMILES" +
+        "&returnGeometry=true" +
+        "&outSR=4326" +
+        "&f=geojson";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Could not load major rivers");
+    }
+
+    return await response.json();
+}
+
+
+function createMajorRiversLayer(riversGeoJSON) {
+
+    return L.geoJSON(riversGeoJSON, {
+
+        style: {
+            color: "#003B73",
+            weight: 2.5,
+            opacity: 0.9
+        },
+
+        onEachFeature: function(feature, layer) {
+
+            const name =
+                feature.properties.NAME || "Unnamed river";
+
+            const system =
+                feature.properties.SYSTEM || "Not specified";
+
+            const length =
+                feature.properties.MILES;
+
+            layer.bindPopup(`
+                <strong>${name}</strong><br>
+                River system: ${system}<br>
+                Length: ${
+                    length != null
+                        ? Number(length).toFixed(1) + " miles"
+                        : "Not available"
+                }
+            `);
+        }
+    });
+}
+// ==========================================
 // 11. INITIALIZE MAP
 // ==========================================
 
@@ -626,6 +727,21 @@ export async function initializeMap() {
 const usGeoJSON = await loadUSBoundary();
 
 createUSMask(usGeoJSON);
+
+// Load major lakes and reservoirs
+
+const majorWaterGeoJSON = await loadMajorWaterBodies();
+
+const majorWaterLayer =
+    createMajorWaterLayer(majorWaterGeoJSON);
+
+majorWaterLayer.addTo(map);
+
+// Load major rivers
+const majorRiversGeoJSON = await loadMajorRivers();
+const majorRiversLayer =
+    createMajorRiversLayer(majorRiversGeoJSON);
+majorRiversLayer.addTo(map);
 
     // Data center markers
 
@@ -693,6 +809,10 @@ createUSMask(usGeoJSON);
 
         "Water Bodies (OSM)": waterLayer,
 
+        "Major Lakes and Reservoirs": majorWaterLayer,
+
+        "Major Rivers": majorRiversLayer,
+
         "1 km Buffer": buffer1kmLayer,
 
         "5 km Buffer": buffer5kmLayer,
@@ -752,6 +872,16 @@ createUSMask(usGeoJSON);
                     margin-right:6px;">
                 </span>
                 Lakes and Water Bodies
+
+            <p>
+                <span style="
+                    display:inline-block;
+                    width:18px;
+                    height:3px;
+                    background:#003B73;
+                    margin-right:6px;">
+                 </span>
+                Major Rivers
             </p>
 
             <p style="color:#C18B00;">
