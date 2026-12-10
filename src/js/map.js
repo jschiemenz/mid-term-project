@@ -545,14 +545,24 @@ function createDataCenterMarkers() {
 
     dataCenters.forEach(center => {
 
-        const marker = L.circleMarker(
+        const marker = L.marker(
             [center.latitude, center.longitude],
             {
-                radius: 9,
-                color: "#174A72",
-                fillColor: "#ef4883",
-                fillOpacity: 0.85,
-                weight: 2
+                icon: L.divIcon({
+
+                    className: "google-style-pin",
+
+                    html: `
+                        <div class="pin">
+                            <div class="pin-center"></div>
+                        </div>
+                    `,
+
+                    iconSize: [30, 42],
+                    iconAnchor: [15, 42],
+                    popupAnchor: [0, -40]
+
+                })
             }
         );
 
@@ -565,8 +575,8 @@ function createDataCenterMarkers() {
     });
 
     dataCenterLayer.addTo(map);
-
 }
+
 
 
 // ==========================================
@@ -844,10 +854,12 @@ majorRiversLayer.addTo(map);
             <p>
                 <span style="
                     display:inline-block;
-                    width:12px;
-                    height:12px;
+                     width:9px;
+                    height:9px;
                     border-radius:50%;
-                    background:#2986C8;
+                    background:#EA4335;
+                    border:1px solid white;
+                    box-shadow:0 1px 3px #777;
                     margin-right:6px;">
                 </span>
                 Data Centers
