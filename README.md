@@ -40,9 +40,7 @@ An important component of the project is the relationship between data centers a
 
 ### 3.4 Map Navigation and Controls
 
-The interactive map includes navigation tools and controls that improve the user experience.
-
-These include:
+The interactive map includes navigation tools and controls that improve the user experience, which includes:
 
 - Zoom in and zoom out.
 - Map navigation.
