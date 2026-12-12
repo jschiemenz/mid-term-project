@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 print("cwd currently is:", Path.cwd())
 
-appended_csv = "locations.csv"
+appended_csv = "./data/locations.csv"
 datafile ='./data/data_centers-sorted.csv'
 
 with open(datafile, newline='') as readfile:
