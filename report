@@ -17,58 +17,6 @@ The GeoJSON FeatureCollection was used to structure and integrate the coordinate
 while OpenStreetMap served as the basemap for geographical reference. The original data sourced are acknowledged to 
 ensure transparency and traceability.
 ## 3. Data Shadows + Ethics
-### 3.1. Data Shadows: The Hidden Environmental Footprint of Digital Infrastructure
-
-Digital technologies are often perceived as intangible services that exist mainly in the virtual world. However, behind cloud computing, artificial intelligence, and online platforms lies a physical infrastructure with significant environmental requirements.
-
-Data centers depend on large amounts of electricity to operate servers and maintain cooling systems. Water is also an important resource, particularly in facilities that use water-based cooling technologies. In addition, their development requires land, construction materials, electricity networks, and other supporting infrastructure.
-
-These resource requirements create an environmental footprint that is not always visible to users of digital services. This hidden footprint can be understood as a *data shadow*: the environmental and territorial impacts associated with digital activities that remain largely outside everyday perceptions of digital connectivity.
-
-The geographical distribution of data centers is therefore important. Their location in relation to water availability, energy infrastructure, and natural resources raises questions about resource consumption and potential environmental pressures on surrounding areas.
-
-### 3.2. Ethical Considerations
-
-The expansion of data centers also raises important ethical questions concerning environmental responsibility and resource distribution.
-
-**Environmental Justice**
-
-The benefits of digital technologies are widely distributed, while their environmental pressures may be concentrated in specific regions. This raises questions about who benefits from digital infrastructure and who potentially bears its environmental costs.
-
-**Transparency and Data Availability**
-
-Information about water consumption, energy demand, and environmental impacts is not always publicly available or comparable between facilities. Limited transparency makes it difficult to assess the full environmental footprint of individual data centers.
-
-**Resource Competition**
-
-In areas where water availability is limited, industrial demand may create additional pressure on resources that are also needed by local communities, agriculture, and ecosystems.
-
-**Corporate Responsibility**
-
-Technology companies and data center operators have a responsibility to consider the environmental consequences of their infrastructure, improve resource efficiency, and provide transparent information about their operations.
-
-### 3.3. Limitations and Responsible Representation
-
-The interpretation of geographical data requires careful consideration of its limitations. The location and power capacity of data centers do not directly indicate their actual water consumption, energy sources, or environmental impacts.
-
-Similarly, spatial proximity between data centers and areas with limited water availability does not necessarily demonstrate direct competition for water resources.
-
-The availability of reliable and comparable environmental data is also an important challenge. Without specific information about water consumption, cooling technologies, and energy sources, it is difficult to quantify the actual environmental footprint of individual facilities.
-
-Therefore, the Story Map should be understood as a tool for exploring geographical relationships and identifying potential environmental concerns, rather than as a direct measurement of environmental impacts.
-
-Recognizing these limitations is essential to ensure a responsible and transparent representation of the relationship between digital infrastructure and natural resources.
-
-### 3.4. Relevance to the Story Map
-
-The Story Map connects the geographical distribution of data centers with information about natural resources, particularly water availability.
-
-By visualizing these elements together, the project encourages users to look beyond the technological aspects of digital infrastructure and consider its geographical and environmental dimensions.
-
-The visualization also highlights an important distinction between what can be observed through spatial data and what remains unknown due to limited information.
-
-For example, the map can help identify data centers located in regions with different levels of water availability. However, it cannot independently establish how much water each facility consumes or whether it creates pressure on local water resources.
-
-This distinction is central to the ethical interpretation of the results. The objective is not to establish unsupported causal relationships, but to encourage critical thinking about the environmental implications of digital infrastructure and the importance of data transparency.
-
-## 4. Tech Post Mortem
+Although digital conncetuvuty is often perceived as an inmaterial service, its operation depends on physical infrastructura and natural resources. data cebters rquiere signiifcant amounts of energy and water for computing and cooling, creating environmental pressures that are not always visible in digital networks or geographical representations. Their expansion can also increase competition for local resources and place additional demands on electricity grids and land use.
+From an ethical perspective, these impacts raise questions about environmental justice, transparency and corporate responsibility. The benefits of digital technologies are widely distributed, while their environmental costs may be concentrated in the territories where data centers operate. Therefore, understanding their geographical distribution is essential to identifying potential inequalities and conflicts between technological development and natural resource availability.
+## 4. Tech Post Mortem (Magda)
