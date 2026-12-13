@@ -5,7 +5,7 @@ print("cwd currently is:", Path.cwd())
 appended_csv = "./data/locations.csv"
 datafile ='./data/data_centers-sorted.csv'
 
-with open(datafile, newline='') as readfile:
+with open(datafile, newline='',encoding="utf-8") as readfile:
     filereader = csv.reader(readfile,delimiter=";")
     
     rows = list(filereader)
@@ -27,7 +27,6 @@ with open(appended_csv,"w", newline='',encoding="utf-8") as locationfile:
     locations = csv.writer(locationfile,delimiter=";")
     locations.writerows(updated_rows)    
 
-    # Display the data with the new column 
     for item in updated_rows: 
             print(item) 
     
