@@ -197,7 +197,7 @@ Ultimately, the project aims to encourage a more geographical and environmental 
 
 **Participants:**
 Alan H
-Jett S
+Jette S
 Magdalena L
 Martina S
 
