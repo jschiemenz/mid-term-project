@@ -5,9 +5,7 @@ Data Centers & Natural Resources
 Leaflet + Turf.js + OpenStreetMap
 */
 
-// ==========================================
 // 1. DATA CENTERS
-// ==========================================
 
 const dataCenters = [
     {
@@ -56,10 +54,7 @@ const dataCenters = [
     }
 ];
 
-
-// ==========================================
 // 2. CONFIGURATION
-// ==========================================
 
 const WATER_SEARCH_RADIUS = 10000;
 
@@ -80,9 +75,7 @@ let buffer10kmLayer;
 
 const markerReferences = new Map();
 
-// ==========================================
-// 3. LOAD US AREA OF INTEREST
-// ==========================================
+// 3. LOAD US AREA OF INTEREST (AOI)
 
 async function loadUSBoundary() {
 
@@ -97,9 +90,7 @@ async function loadUSBoundary() {
     return usGeoJSON;
 }
 
-// ==========================================
 // 4. CREATE US MAP MASK
-// ==========================================
 
 function createUSMask(usGeoJSON) {
 
@@ -155,9 +146,8 @@ function createUSMask(usGeoJSON) {
         interactive: false
     }).addTo(map);
 }
-// ==========================================
-// 3. LOAD WATER DATA FROM OSM
-// ==========================================
+
+// 5. LOAD WATER DATA FROM OSM
 
 async function loadWaterData() {
 
@@ -231,10 +221,7 @@ async function loadWaterData() {
 
 }
 
-
-// ==========================================
-// 4. CONVERT OSM DATA TO GEOJSON
-// ==========================================
+// 6. CONVERT OSM DATA TO GEOJSON
 
 function convertWaterToGeoJSON(osmData) {
 
@@ -312,10 +299,7 @@ function convertWaterToGeoJSON(osmData) {
 
 }
 
-
-// ==========================================
-// 5. CALCULATE DISTANCE TO NEAREST WATER
-// ==========================================
+// 7. CALCULATE DISTANCE TO NEAREST WATER
 
 function calculateWaterDistance(center, waterGeoJSON) {
 
@@ -381,9 +365,7 @@ function calculateWaterDistance(center, waterGeoJSON) {
 
 }
 
-// ==========================================
-// 6. CREATE WATER LAYER
-// ==========================================
+// 8. CREATE WATER LAYER
 
 function createWaterLayer(waterGeoJSON) {
 
@@ -424,10 +406,7 @@ function createWaterLayer(waterGeoJSON) {
 
 }
 
-
-// ==========================================
-// 7. CREATE BUFFER LAYERS
-// ==========================================
+// 9. CREATE BUFFER LAYERS
 
 function createBufferLayers() {
 
@@ -473,10 +452,7 @@ function createBufferLayers() {
 
 }
 
-
-// ==========================================
-// 8. CREATE POPUP
-// ==========================================
+// 10. CREATE POPUP
 
 function createPopupContent(center) {
 
@@ -534,10 +510,7 @@ function createPopupContent(center) {
 
 }
 
-
-// ==========================================
-// 9. CREATE DATA CENTER MARKERS
-// ==========================================
+// 11. CREATE DATA CENTER MARKERS
 
 function createDataCenterMarkers() {
 
@@ -577,11 +550,7 @@ function createDataCenterMarkers() {
     dataCenterLayer.addTo(map);
 }
 
-
-
-// ==========================================
-// 10. FIT MAP TO ALL DATA CENTERS
-// ==========================================
+// 12. FIT MAP TO ALL DATA CENTERS
 
 function fitAllDataCenters() {
 
@@ -609,10 +578,7 @@ function fitAllDataCenters() {
 }
 
 
-
-// ==========================================
 // MAJOR LAKES AND RESERVOIRS
-// ==========================================
 
 async function loadMajorWaterBodies() {
 
@@ -654,9 +620,7 @@ function createMajorWaterLayer(waterGeoJSON) {
     });
 }
 
-// ==========================================
-// 6C. LOAD AND CREATE MAJOR RIVERS
-// ==========================================
+// LOAD AND CREATE MAJOR RIVERS
 
 async function loadMajorRivers() {
 
@@ -711,9 +675,8 @@ function createMajorRiversLayer(riversGeoJSON) {
         }
     });
 }
-// ==========================================
-// 11. INITIALIZE MAP
-// ==========================================
+
+// 13. INITIALIZE MAP
 
 export async function initializeMap() {
 
@@ -931,10 +894,7 @@ majorRiversLayer.addTo(map);
 
 }
 
-
-// ==========================================
-// 12. RESET MAP
-// ==========================================
+// 14. RESET MAP
 
 export function resetMap() {
 
