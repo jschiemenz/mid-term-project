@@ -34,15 +34,15 @@ header =["name",
 
 features=[]
 
-# with open(nocoords,"r", encoding="utf-8") as filereader:
-#     reader = csv.DictReader(filereader, fieldnames=header,delimiter=";")
+with open(nocoords,"r", encoding="utf-8") as filereader:
+    reader = csv.DictReader(filereader, fieldnames=header,delimiter=";")
 
-#     # use newline='' to avoid adding new CR at end of line
-#     with open('./data/temp.csv', 'w', newline='', encoding="utf-8") as fh: 
-#         writer = csv.DictWriter(fh, fieldnames=reader.fieldnames)
-#         writer.writeheader()
-#         header_mapping = next(reader)
-#         writer.writerows(reader)
+    # use newline='' to avoid adding new CR at end of line
+    with open('./data/temp.csv', 'w', newline='', encoding="utf-8") as fh: 
+        writer = csv.DictWriter(fh, fieldnames=reader.fieldnames)
+        writer.writeheader()
+        header_mapping = next(reader)
+        writer.writerows(reader)
 
 with open("./data/temp.csv", mode="r", newline="", encoding="utf-8") as infile:
     reader = csv.DictReader(infile,)
@@ -50,20 +50,11 @@ with open("./data/temp.csv", mode="r", newline="", encoding="utf-8") as infile:
     rows = list(reader)
 
 for row in rows:
-    # existing_lat = (row.get("lat") or "").strip()
-    # existing_long = (row.get("long") or "").strip()
 
-    # Skip rows that already have coordinates (handy when re-running after fixes)
-    # if existing_lat and existing_long:
-    #     continue
     addr = (row.get("Address") or "").strip()
     country = (row.get("Country") or "").strip()
     address = ", ".join(part for part in (addr, country) if part)
     print(address)
-
-    # if not address:
-    #     print("Skipping row with empty address")
-    #     continue
 
     loc = geocode(address, timeout=100)
     if loc:
