@@ -1,10 +1,8 @@
-
 /*
 INTERACTIVE STORY MAP
 Data Centers & Natural Resources
 Leaflet + Turf.js + OpenStreetMap
 */
-
 
 // 1. CONFIGURATION
 
@@ -16,11 +14,13 @@ const usBounds = L.latLngBounds(
     [49.5, -66.5]
 );
 
+const BUFFER_RADIUS = 15000;
+
 let map;
 let locationLayer;
-let buffer1kmLayer;
-let buffer5kmLayer;
-let buffer10kmLayer;
+let buffer15kmLayer;
+
+const markerReferences = new Map();
 
 
 // 2. LOAD US AREA OF INTEREST (AOI)
@@ -35,9 +35,7 @@ async function loadUSBoundary() {
         throw new Error("Could not load US boundary GeoJSON");
     }
 
-    const usGeoJSON = await response.json();
-
-    return usGeoJSON;
+    return await response.json();
 }
 
 
@@ -53,13 +51,11 @@ async function loadLocations() {
         throw new Error("Could not load locations GeoJSON");
     }
 
-    const locationsGeoJSON = await response.json();
-
-    return locationsGeoJSON;
+    return await response.json();
 }
 
 
-// 4. CONVERT LOCATIONS GEOJSON TO LOCATION DATA
+// 4. GET PROPERTY VALUE
 
 function getProperty(properties, possibleNames, fallback = "Not specified") {
 
@@ -75,13 +71,13 @@ function getProperty(properties, possibleNames, fallback = "Not specified") {
 
     }
 
-    // Check property names without considering capitalization
+    // Case-insensitive fallback
     const propertyKeys = Object.keys(properties);
 
-    for (const name of possibleNames) {
+    for (const possibleName of possibleNames) {
 
         const matchingKey = propertyKeys.find(
-            key => key.toLowerCase() === name.toLowerCase()
+            key => key.toLowerCase() === possibleName.toLowerCase()
         );
 
         if (
@@ -99,104 +95,88 @@ function getProperty(properties, possibleNames, fallback = "Not specified") {
 }
 
 
+// 5. CONVERT LOCATION GEOJSON TO DATA
+
 function convertLocationsToData(locationsGeoJSON) {
 
     if (
         !locationsGeoJSON ||
+        locationsGeoJSON.type !== "FeatureCollection" ||
         !Array.isArray(locationsGeoJSON.features)
     ) {
         throw new Error(
-            "Invalid locations GeoJSON: Expected a FeatureCollection"
+            "The locations file must be a GeoJSON FeatureCollection"
         );
     }
 
-    const locations = [];
+    return locationsGeoJSON.features
 
-    locationsGeoJSON.features.forEach((feature, index) => {
+        .filter(feature =>
+            feature.geometry &&
+            feature.geometry.type === "Point" &&
+            Array.isArray(feature.geometry.coordinates)
+        )
 
-        if (
-            !feature.geometry ||
-            feature.geometry.type !== "Point"
-        ) {
-            console.warn(
-                `Skipping location feature ${index}: Geometry is not a Point`
-            );
-            return;
-        }
+        .map((feature, index) => {
 
-        const coordinates = feature.geometry.coordinates;
+            const properties = feature.properties || {};
 
-        if (
-            !coordinates ||
-            coordinates.length < 2
-        ) {
-            console.warn(
-                `Skipping location feature ${index}: Invalid coordinates`
-            );
-            return;
-        }
+            const longitude = feature.geometry.coordinates[0];
+            const latitude = feature.geometry.coordinates[1];
 
-        const properties = feature.properties || {};
+            return {
 
-        const longitude = coordinates[0];
-        const latitude = coordinates[1];
+                name: getProperty(
+                    properties,
+                    ["name", "Name", "NAME", "location", "site_name", "facility_name"],
+                    `Location ${index + 1}`
+                ),
 
-        locations.push({
+                h100equ: getProperty(
+                    properties,
+                    ["h100equ", "H100equ", "h100_equivalent", "h100_equivalents"],
+                ),
 
-            name: getProperty(
-                properties,
-                ["name", "Name", "NAME", "location", "Location", "site_name", "facility_name"],
-                `Location ${index + 1}`
-            ),
+                power: getProperty(
+                    properties,
+                    ["power", "Power", "power_consumption", "power_mw", "MW"]
+                ),
 
-            h100equ: getProperty(
-                properties,
-                ["h100equ", "H100equ", "h100_equivalents", "H100 equivalents"]
-            ),
+                owner: getProperty(
+                    properties,
+                    ["owner", "Owner", "company", "operator"]
+                ),
 
-            power: getProperty(
-                properties,
-                ["power", "Power", "power_consumption", "Power consumption"]
-            ),
+                users: getProperty(
+                    properties,
+                    ["users", "Users", "customers", "clients"]
+                ),
 
-            owner: getProperty(
-                properties,
-                ["owner", "Owner", "company", "Company"]
-            ),
+                country: getProperty(
+                    properties,
+                    ["country", "Country"]
+                ),
 
-            users: getProperty(
-                properties,
-                ["users", "Users", "customers", "Customers"]
-            ),
+                address: getProperty(
+                    properties,
+                    ["address", "Address", "street_address"]
+                ),
 
-            country: getProperty(
-                properties,
-                ["country", "Country"],
-                "United States"
-            ),
+                latitude,
+                longitude
 
-            address: getProperty(
-                properties,
-                ["address", "Address", "full_address", "Full Address"]
-            ),
-
-            latitude,
-            longitude
+            };
 
         });
 
-    });
-
-    return locations;
 }
 
 
-// 5. CREATE US MAP MASK
+// 6. CREATE US MAP MASK
 
 function createUSMask(usGeoJSON) {
 
     // Combine the boundary features if necessary
-
     let usFeature;
 
     if (usGeoJSON.type === "FeatureCollection") {
@@ -216,7 +196,6 @@ function createUSMask(usGeoJSON) {
     }
 
     // Create a polygon covering the map
-
     const worldPolygon = turf.polygon([[
         [-180, -85],
         [180, -85],
@@ -226,7 +205,6 @@ function createUSMask(usGeoJSON) {
     ]]);
 
     // Remove the US area from the world polygon
-
     const outsideUS = turf.difference(
         turf.featureCollection([
             worldPolygon,
@@ -235,7 +213,6 @@ function createUSMask(usGeoJSON) {
     );
 
     // Draw the area outside the US
-
     if (outsideUS) {
 
         L.geoJSON(outsideUS, {
@@ -253,7 +230,6 @@ function createUSMask(usGeoJSON) {
     }
 
     // Draw the US boundary on top of the mask
-
     L.geoJSON(usFeature, {
 
         style: {
@@ -269,13 +245,11 @@ function createUSMask(usGeoJSON) {
 }
 
 
-// 6. CREATE BUFFER LAYERS
+// 7. CREATE 15 KM BUFFER LAYER
 
-function createBufferLayers(locations) {
+function createBufferLayer(locations) {
 
-    buffer1kmLayer = L.layerGroup();
-    buffer5kmLayer = L.layerGroup();
-    buffer10kmLayer = L.layerGroup();
+    buffer15kmLayer = L.layerGroup();
 
     locations.forEach(location => {
 
@@ -284,53 +258,28 @@ function createBufferLayers(locations) {
             location.longitude
         ];
 
-        // 1 km Buffer
-
         L.circle(coordinates, {
 
-            radius: 1000,
-            color: "#F5C542",
-            fillColor: "#F5C542",
-            fillOpacity: 0.10,
-            weight: 1,
-            dashArray: "5, 5"
+            radius: BUFFER_RADIUS,
 
-        }).addTo(buffer1kmLayer);
-
-
-        // 5 km Buffer
-
-        L.circle(coordinates, {
-
-            radius: 5000,
-            color: "#E58B35",
-            fillColor: "#E58B35",
-            fillOpacity: 0.06,
-            weight: 1,
-            dashArray: "5, 5"
-
-        }).addTo(buffer5kmLayer);
-
-
-        // 10 km Buffer
-
-        L.circle(coordinates, {
-
-            radius: 10000,
             color: "#D9534F",
             fillColor: "#D9534F",
-            fillOpacity: 0.04,
-            weight: 1,
-            dashArray: "5, 5"
 
-        }).addTo(buffer10kmLayer);
+            fillOpacity: 0.04,
+
+            weight: 2,
+            dashArray: "6, 6"
+
+        }).addTo(buffer15kmLayer);
 
     });
+
+    buffer15kmLayer.addTo(map);
 
 }
 
 
-// 7. CREATE POPUP
+// 8. CREATE POPUP
 
 function createPopupContent(location) {
 
@@ -375,7 +324,7 @@ function createPopupContent(location) {
 }
 
 
-// 8. CREATE LOCATION MARKERS
+// 9. CREATE LOCATION MARKERS
 
 function createLocationMarkers(locations) {
 
@@ -414,6 +363,11 @@ function createLocationMarkers(locations) {
             createPopupContent(location)
         );
 
+        markerReferences.set(
+            location.name,
+            marker
+        );
+
         marker.addTo(locationLayer);
 
     });
@@ -423,7 +377,7 @@ function createLocationMarkers(locations) {
 }
 
 
-// 9. LOAD MAJOR LAKES AND RESERVOIRS
+// 10. LOAD MAJOR LAKES AND RESERVOIRS
 
 async function loadMajorWaterBodies() {
 
@@ -440,7 +394,7 @@ async function loadMajorWaterBodies() {
 }
 
 
-// 10. CREATE MAJOR WATER LAYER
+// 11. CREATE MAJOR WATER LAYER
 
 function createMajorWaterLayer(waterGeoJSON) {
 
@@ -450,6 +404,7 @@ function createMajorWaterLayer(waterGeoJSON) {
 
             color: "#004B78",
             weight: 1.5,
+
             fillColor: "#168BD2",
             fillOpacity: 0.75
 
@@ -469,11 +424,7 @@ function createMajorWaterLayer(waterGeoJSON) {
             layer.bindPopup(`
                 <strong>${name}</strong><br>
                 Type: ${type}<br>
-                Area: ${
-                    area != null
-                        ? area + " square miles"
-                        : "Not available"
-                }
+                Area: ${area} square miles
             `);
 
         }
@@ -483,7 +434,7 @@ function createMajorWaterLayer(waterGeoJSON) {
 }
 
 
-// 11. LOAD AND CREATE MAJOR RIVERS
+// 12. LOAD MAJOR RIVERS
 
 async function loadMajorRivers() {
 
@@ -505,6 +456,8 @@ async function loadMajorRivers() {
 
 }
 
+
+// 13. CREATE MAJOR RIVERS LAYER
 
 function createMajorRiversLayer(riversGeoJSON) {
 
@@ -546,17 +499,17 @@ function createMajorRiversLayer(riversGeoJSON) {
 }
 
 
-// 12. INITIALIZE MAP
+// 14. INITIALIZE MAP
 
 export async function initializeMap() {
-
-    // Initialize Leaflet map
 
     map = L.map("map", {
 
         center: initialCenter,
         zoom: initialZoom,
+
         minZoom: 3,
+
         maxBounds: usBounds,
         maxBoundsViscosity: 1
 
@@ -585,30 +538,20 @@ export async function initializeMap() {
 
     // Load locations from GeoJSON
 
-    console.log("Loading locations...");
-
     const locationsGeoJSON = await loadLocations();
 
-    const locations =
-        convertLocationsToData(locationsGeoJSON);
-
-    console.log(
-        "Locations loaded:",
-        locations.length
+    const locations = convertLocationsToData(
+        locationsGeoJSON
     );
 
-
-    // Create location markers
-
-    createLocationMarkers(locations);
+    if (locations.length === 0) {
+        throw new Error("No valid Point locations found in the GeoJSON file");
+    }
 
 
     // Load major lakes and reservoirs
 
-    console.log("Loading major lakes and reservoirs...");
-
-    const majorWaterGeoJSON =
-        await loadMajorWaterBodies();
+    const majorWaterGeoJSON = await loadMajorWaterBodies();
 
     const majorWaterLayer =
         createMajorWaterLayer(majorWaterGeoJSON);
@@ -618,20 +561,22 @@ export async function initializeMap() {
 
     // Load major rivers
 
-    console.log("Loading major rivers...");
-
-    const majorRiversGeoJSON =
-        await loadMajorRivers();
+    const majorRiversGeoJSON = await loadMajorRivers();
 
     const majorRiversLayer =
-        createMajorRiversLayer(majorRiversGeoJSON);
+        createMajorRiversLayer(riversGeoJSON = majorRiversGeoJSON);
 
     majorRiversLayer.addTo(map);
 
 
-    // Create buffer layers
+    // Location markers
 
-    createBufferLayers(locations);
+    createLocationMarkers(locations);
+
+
+    // 15 km Buffer
+
+    createBufferLayer(locations);
 
 
     // Layer control
@@ -640,28 +585,20 @@ export async function initializeMap() {
 
         "Locations": locationLayer,
 
+        "15 km Buffer": buffer15kmLayer,
+
         "Major Lakes and Reservoirs": majorWaterLayer,
 
-        "Major Rivers": majorRiversLayer,
-
-        "1 km Buffer": buffer1kmLayer,
-
-        "5 km Buffer": buffer5kmLayer,
-
-        "10 km Buffer": buffer10kmLayer
+        "Major Rivers": majorRiversLayer
 
     };
-
 
     L.control.layers(
 
         null,
-
         overlayMaps,
 
-        {
-            collapsed: false
-        }
+        { collapsed: false }
 
     ).addTo(map);
 
@@ -700,7 +637,6 @@ export async function initializeMap() {
                 Locations
             </p>
 
-
             <p>
                 <span style="
                     display:inline-block;
@@ -712,32 +648,19 @@ export async function initializeMap() {
                 Major Rivers
             </p>
 
-
             <p>
                 <span style="
                     display:inline-block;
                     width:12px;
                     height:12px;
                     background:#168BD2;
-                    border:1px solid #004B78;
                     margin-right:6px;">
                 </span>
                 Major Lakes and Reservoirs
             </p>
 
-
-            <p style="color:#C18B00;">
-                - - - 1 km Buffer
-            </p>
-
-
-            <p style="color:#E58B35;">
-                - - - 5 km Buffer
-            </p>
-
-
             <p style="color:#D9534F;">
-                - - - 10 km Buffer
+                - - - 15 km Buffer
             </p>
 
         `;
@@ -750,7 +673,7 @@ export async function initializeMap() {
     legend.addTo(map);
 
 
-    // Show the entire United States
+    // Show the entire US
 
     map.fitBounds(usBounds, {
 
@@ -768,13 +691,11 @@ export async function initializeMap() {
 
     console.log("Map initialized successfully.");
 
-
     return locations.length;
 
 }
 
-
-// 13. RESET MAP
+// 15. RESET MAP
 
 export function resetMap() {
 
