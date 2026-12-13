@@ -543,6 +543,66 @@ export async function initializeMap() {
 
     ).addTo(map);
 
+    // Legend
+
+    const legend = L.control({
+    position: "bottomright"
+    });
+
+    legend.onAdd = function() {
+
+    const div = L.DomUtil.create("div", "map-legend");
+
+    div.innerHTML = `
+
+        <h4>Map Legend</h4>
+
+        <p>
+            <span style="
+                display:inline-block;
+                width:9px;
+                height:9px;
+                border-radius:50%;
+                background:#EA4335;
+                border:1px solid white;
+                margin-right:6px;">
+            </span>
+            Locations
+        </p>
+
+        <p>
+            <span style="
+                display:inline-block;
+                width:18px;
+                height:3px;
+                background:#003B73;
+                margin-right:6px;">
+            </span>
+            Major Rivers
+        </p>
+
+        <p>
+            <span style="
+                display:inline-block;
+                width:12px;
+                height:12px;
+                background:#168BD2;
+                margin-right:6px;">
+            </span>
+            Major Lakes and Reservoirs
+        </p>
+
+        <p style="color:#D9534F;">
+            - - - 15 km Buffer
+        </p>
+
+    `;
+
+    return div;
+
+    };
+
+    legend.addTo(map);
 
     // Load and display the US boundary
 
@@ -570,6 +630,10 @@ export async function initializeMap() {
 
     createLocationMarkers(locations);
 
+    // Create 15 km buffer layer
+
+    createBufferLayer(locations);
+
 
     // Load major lakes and reservoirs
 
@@ -588,11 +652,12 @@ export async function initializeMap() {
 
     console.log("Loading major rivers...");
 
-    const majorRiversGeoJSON =
-        await loadMajorRivers();
+  // Load major rivers
+
+    const majorRiversGeoJSON = await loadMajorRivers();
 
     const majorRiversLayer =
-        createMajorRiversLayer(majorRiversGeoJSON);
+    createMajorRiversLayer(majorRiversGeoJSON);
 
     majorRiversLayer.addTo(map);
 
@@ -606,17 +671,13 @@ export async function initializeMap() {
 
     const overlayMaps = {
 
-        "Locations": locationLayer,
+    "Locations": locationLayer,
 
-        "Major Lakes and Reservoirs": majorWaterLayer,
+    "Major Lakes and Reservoirs": majorWaterLayer,
 
-        "Major Rivers": majorRiversLayer,
+    "Major Rivers": majorRiversLayer,
 
-        "1 km Buffer": buffer1kmLayer,
-
-        "5 km Buffer": buffer5kmLayer,
-
-        "10 km Buffer": buffer10kmLayer
+    "15 km Buffer": buffer15kmLayer
 
     };
 
@@ -632,90 +693,6 @@ export async function initializeMap() {
         }
 
     ).addTo(map);
-
-
-    // Legend
-
-    const legend = L.control({
-
-        position: "bottomright"
-
-    });
-
-
-    legend.onAdd = function() {
-
-        const div = L.DomUtil.create(
-            "div",
-            "map-legend"
-        );
-
-        div.innerHTML = `
-
-            <h4>Map Legend</h4>
-
-            <p>
-                <span style="
-                    display:inline-block;
-                    width:9px;
-                    height:9px;
-                    border-radius:50%;
-                    background:#EA4335;
-                    border:1px solid white;
-                    box-shadow:0 1px 3px #777;
-                    margin-right:6px;">
-                </span>
-                Locations
-            </p>
-
-
-            <p>
-                <span style="
-                    display:inline-block;
-                    width:18px;
-                    height:3px;
-                    background:#003B73;
-                    margin-right:6px;">
-                </span>
-                Major Rivers
-            </p>
-
-
-            <p>
-                <span style="
-                    display:inline-block;
-                    width:12px;
-                    height:12px;
-                    background:#168BD2;
-                    border:1px solid #004B78;
-                    margin-right:6px;">
-                </span>
-                Major Lakes and Reservoirs
-            </p>
-
-
-            <p style="color:#C18B00;">
-                - - - 1 km Buffer
-            </p>
-
-
-            <p style="color:#E58B35;">
-                - - - 5 km Buffer
-            </p>
-
-
-            <p style="color:#D9534F;">
-                - - - 10 km Buffer
-            </p>
-
-        `;
-
-        return div;
-
-    };
-
-
-    legend.addTo(map);
 
 
     // Show the entire United States
