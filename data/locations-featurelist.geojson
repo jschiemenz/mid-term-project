@@ -1,0 +1,1316 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -90.0348674,
+                    34.9979829
+                ]
+            },
+            "properties": {
+                "name": "Colossus 2",
+                "h100equ": "11116725618999500,00",
+                "pwrcspt": "946",
+                "Owner": "SpaceXAI #confident",
+                "Users": "Anthropic #confident, Cursor #confident, SpaceXAI #confident",
+                "Country": "United States",
+                "Address": "5420 Tulane Rd, Memphis, TN 38109"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -99.8009071,
+                    32.4942321
+                ]
+            },
+            "properties": {
+                "name": "OpenAI Stargate Abilene",
+                "h100equ": "10186963112683200,00",
+                "pwrcspt": "824",
+                "Owner": "Oracle #confident",
+                "Users": "OpenAI #confident",
+                "Country": "United States",
+                "Address": "5502 Spinks Rd, Abilene, TX 79601"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -86.46115366493893,
+                    41.69345718872068
+                ]
+            },
+            "properties": {
+                "name": "Anthropic-Amazon New Carlisle",
+                "h100equ": "8184284992420410,00",
+                "pwrcspt": "1037",
+                "Owner": "Amazon #confident",
+                "Users": "Anthropic #confident",
+                "Country": "United States",
+                "Address": "55001 Larrison Blvd, New Carlisle, IN 46552"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -84.5254819,
+                    33.4453541
+                ]
+            },
+            "properties": {
+                "name": "Microsoft Fairwater Atlanta",
+                "h100equ": "7687687220818600,00",
+                "pwrcspt": "636",
+                "Owner": "Microsoft #confident",
+                "Users": "OpenAI #likely, Microsoft #likely",
+                "Country": "United States",
+                "Address": "1435 Hwy 54 W, Fayetteville, GA 30214"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -95.3300473,
+                    36.2411721
+                ]
+            },
+            "properties": {
+                "name": "Google Pryor (North)",
+                "h100equ": "6366851945426980,00",
+                "pwrcspt": "368",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "4581 Webb St, Pryor, OK 74361"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -82.75064424368485,
+                    40.06981668163565
+                ]
+            },
+            "properties": {
+                "name": "Meta Prometheus",
+                "h100equ": "5363430015159170,00",
+                "pwrcspt": "471",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "1 Community Cir, New Albany, OH 43054"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -87.894888,
+                    42.6748702
+                ]
+            },
+            "properties": {
+                "name": "Microsoft Fairwater Wisconsin",
+                "h100equ": "44567963617988900,00",
+                "pwrcspt": "369",
+                "Owner": "Microsoft #confident",
+                "Users": "OpenAI #likely, Microsoft #likely",
+                "Country": "United States",
+                "Address": "4800 90th St, Mount Pleasant, WI 53403"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -83.0039995,
+                    39.8614521
+                ]
+            },
+            "properties": {
+                "name": "Google Columbus",
+                "h100equ": "33198585144012100,00",
+                "pwrcspt": "303",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "5076 S High St, Columbus, OH 43207"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -82.754042,
+                    40.070051
+                ]
+            },
+            "properties": {
+                "name": "Google New Albany",
+                "h100equ": "3239009600808490,00",
+                "pwrcspt": "333",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "1101 Beech Rd SW, New Albany, OH 43054"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -78.604128,
+                    43.3586546
+                ]
+            },
+            "properties": {
+                "name": "Anthropic Lake Mariner",
+                "h100equ": "29282971197574500,00",
+                "pwrcspt": "210",
+                "Owner": "AI XPV Platform #confident",
+                "Users": "Anthropic #likely",
+                "Country": "United States",
+                "Address": "7725 Lake Rd, Barker, NY 14012"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -90.0763831,
+                    35.0828472
+                ]
+            },
+            "properties": {
+                "name": "Colossus 1",
+                "h100equ": "27579585649317800,00",
+                "pwrcspt": "340",
+                "Owner": "SpaceXAI #confident",
+                "Users": "Anthropic #confident",
+                "Country": "United States",
+                "Address": "3231 Riverport Rd, Memphis, TN 38109"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -95.7977408,
+                    41.1666499
+                ]
+            },
+            "properties": {
+                "name": "Google Council Bluffs (East)",
+                "h100equ": "25568468923698800,00",
+                "pwrcspt": "237",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "10410 Bunge Ave, Council Bluffs, IA 51503"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -97.174715,
+                    33.2192732
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Denton TX",
+                "h100equ": "25265285497726100,00",
+                "pwrcspt": "262",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #likely",
+                "Country": "United States",
+                "Address": "8171 Jim Christal Rd, Denton, TX 76207"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.24749,
+                    37.4888273
+                ]
+            },
+            "properties": {
+                "name": "QTS Richmond 1",
+                "h100equ": "2425467407781710,00",
+                "pwrcspt": "238",
+                "Owner": "",
+                "Users": "",
+                "Country": "United States",
+                "Address": "6000 Technology Blvd, Sandston, VA 23150"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -93.06405051588916,
+                    44.7390430873818
+                ]
+            },
+            "properties": {
+                "name": "Meta Rosemount",
+                "h100equ": "21567511520970200,00",
+                "pwrcspt": "178",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "1772-2396 145th St, Rosemount, MN 55068, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -90.09423647325086,
+                    32.592102176526296
+                ]
+            },
+            "properties": {
+                "name": "Amazon Madison Mega Site",
+                "h100equ": "21434814354550500,00",
+                "pwrcspt": "284",
+                "Owner": "Amazon #confident",
+                "Users": "Anthropic #speculative",
+                "Country": "United States",
+                "Address": "Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.58105209792615,
+                    38.77960149146964
+                ]
+            },
+            "properties": {
+                "name": "Google Bristow",
+                "h100equ": "20986053562405300,00",
+                "pwrcspt": "238",
+                "Owner": "Google",
+                "Users": "Google DeepMind",
+                "Country": "United States",
+                "Address": "13001 Rollins Ford Road, Bristow, VA 20136"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -112.3647996,
+                    33.4089905
+                ]
+            },
+            "properties": {
+                "name": "Microsoft Goodyear",
+                "h100equ": "20515411824153600,00",
+                "pwrcspt": "202",
+                "Owner": "Microsoft #confident",
+                "Users": "OpenAI #likely, Microsoft #confident",
+                "Country": "United States",
+                "Address": "14250 W Broadway Rd, Goodyear, AZ 85338"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -85.7367733,
+                    38.2803091
+                ]
+            },
+            "properties": {
+                "name": "Meta Jeffersonville",
+                "h100equ": "20313289540171800,00",
+                "pwrcspt": "178",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "500 8th St, Jeffersonville, IN 47130, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -97.3598178,
+                    31.1259599
+                ]
+            },
+            "properties": {
+                "name": "Meta Temple",
+                "h100equ": "20247298777125100,00",
+                "pwrcspt": "178",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "2310 Eberhardt Rd, Temple, TX 76504"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -82.7390187,
+                    40.1157846
+                ]
+            },
+            "properties": {
+                "name": "AWS New Albany",
+                "h100equ": "20111167256190000,00",
+                "pwrcspt": "213",
+                "Owner": "Amazon #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "13360 Miller Rd NW"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -96.0523625,
+                    41.3356809
+                ]
+            },
+            "properties": {
+                "name": "Google Omaha",
+                "h100equ": "19858514401212700,00",
+                "pwrcspt": "237",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "11110 State St, Omaha, NE 68142"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -96.6457832,
+                    40.907472
+                ]
+            },
+            "properties": {
+                "name": "Google Lincoln",
+                "h100equ": "19757453259221800,00",
+                "pwrcspt": "141",
+                "Owner": "Google #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "5475 Cloud Ct, Lincoln, NE 68514"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.24366048508357,
+                    37.49039539744642
+                ]
+            },
+            "properties": {
+                "name": "QTS Richmond 2",
+                "h100equ": "18292066700353700,00",
+                "pwrcspt": "180",
+                "Owner": "",
+                "Users": "",
+                "Country": "United States",
+                "Address": "6030\ufffd6070 Technology Blvd, Sandston, VA 23150"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -121.2023887,
+                    45.6253889
+                ]
+            },
+            "properties": {
+                "name": "Google The Dalles",
+                "h100equ": "1753410813542190,00",
+                "pwrcspt": "154",
+                "Owner": "Google #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "3500 River Rd, The Dalles, OR"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.25043840083555,
+                    37.47816247385938
+                ]
+            },
+            "properties": {
+                "name": "QTS Richmond 3",
+                "h100equ": "17483577564426500,00",
+                "pwrcspt": "144",
+                "Owner": "",
+                "Users": "",
+                "Country": "United States",
+                "Address": "3525\ufffd3543 Portugee Rd, Sandston, VA 23150"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -86.35831376788141,
+                    32.269810039608366
+                ]
+            },
+            "properties": {
+                "name": "Meta Montgomery",
+                "h100equ": "17451743304699300,00",
+                "pwrcspt": "153",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "Co Rd 42, Montgomery, AL 36105, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -116.41946999251348,
+                    43.45953281181293
+                ]
+            },
+            "properties": {
+                "name": "Meta Kuna",
+                "h100equ": "17324767205659400,00",
+                "pwrcspt": "152",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "601 Kuna Mora Rd,  Kuna ID 83634"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -104.820246,
+                    41.139981
+                ]
+            },
+            "properties": {
+                "name": "Meta Cheyenne",
+                "h100equ": "1728145528044470,00",
+                "pwrcspt": "152",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "Cheyenne, WY 82007, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -90.1971708,
+                    32.4000327
+                ]
+            },
+            "properties": {
+                "name": "Amazon Ridgeland",
+                "h100equ": "1712986356745830,00",
+                "pwrcspt": "228",
+                "Owner": "Amazon #confident",
+                "Users": "Anthropic #speculative",
+                "Country": "United States",
+                "Address": "1626 County Line Road Ridgeland, Mississippi"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -86.63231317186163,
+                    34.84199256788009
+                ]
+            },
+            "properties": {
+                "name": "Meta Huntsville",
+                "h100equ": "1667609903991910,00",
+                "pwrcspt": "146",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "5400 Prosperity Dr NW, Toney, AL"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -100.8666070149283,
+                    33.78065018137772
+                ]
+            },
+            "properties": {
+                "name": "Coreweave Helios",
+                "h100equ": "159551768236855,00",
+                "pwrcspt": "132",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "984 County Road 112, Afton, TX 79220"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -93.78901548738273,
+                    41.49638793346957
+                ]
+            },
+            "properties": {
+                "name": "Microsoft Project Osmium",
+                "h100equ": "15563415866599300,00",
+                "pwrcspt": "190",
+                "Owner": "Microsoft #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "5855 SW Kerry St, Cumming, IA 50061"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -112.01491559334403,
+                    40.26580897402438
+                ]
+            },
+            "properties": {
+                "name": "Meta Eagle Mountain",
+                "h100equ": "15135421930267800,00",
+                "pwrcspt": "133",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "1275 N Community Cir, Eagle Mountain, UT 84005"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -81.8443883624657,
+                    33.64342098076183
+                ]
+            },
+            "properties": {
+                "name": "Meta Aiken",
+                "h100equ": "14704396159676600,00",
+                "pwrcspt": "129",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "7601 State Hwy 105, Trenton, SC 29847, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -97.0507991,
+                    32.438927
+                ]
+            },
+            "properties": {
+                "name": "Google Midlothian",
+                "h100equ": "14358085118746800,00",
+                "pwrcspt": "103",
+                "Owner": "Google #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "3250 Railport Parkway, Midlothian, TX 76065"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -106.7838267,
+                    34.8301645
+                ]
+            },
+            "properties": {
+                "name": "Meta Los Lunas",
+                "h100equ": "13390601313794800,00",
+                "pwrcspt": "118",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "4250 Messenger Lp, Los Lunas, NM 87031"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -82.6831433,
+                    39.7270407
+                ]
+            },
+            "properties": {
+                "name": "Google Lancaster",
+                "h100equ": "1303688731682670,00",
+                "pwrcspt": "137",
+                "Owner": "Google #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "105 Whiley Rd, Lancaster, OH 43130"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.9296051,
+                    45.5588758
+                ]
+            },
+            "properties": {
+                "name": "Meta-QTS Hillsboro 2",
+                "h100equ": "123839,00",
+                "pwrcspt": "180",
+                "Owner": "Meta #likely",
+                "Users": "Meta #likely",
+                "Country": "United States",
+                "Address": "4755 NE Huffman St, Hillsboro, OR 97124"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.52804955114387,
+                    38.94595469867626
+                ]
+            },
+            "properties": {
+                "name": "Google Arcola",
+                "h100equ": "10813542193026800,00",
+                "pwrcspt": "77",
+                "Owner": "Google #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "42575 Arcola Blvd, Sterling, VA 20166"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -96.7966747,
+                    32.5376266
+                ]
+            },
+            "properties": {
+                "name": "Google Red Oak",
+                "h100equ": "10813542193026800,00",
+                "pwrcspt": "77",
+                "Owner": "Google #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "330 Austin Blvd, Red Oak, TX 75154"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -96.14390387336272,
+                    41.135032426829625
+                ]
+            },
+            "properties": {
+                "name": "Google Papillion",
+                "h100equ": "10055583628095000,00",
+                "pwrcspt": "237",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -86.36967216125582,
+                    36.41207168165556
+                ]
+            },
+            "properties": {
+                "name": "Meta Gallatin",
+                "h100equ": "9954522486104090,00",
+                "pwrcspt": "87",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "1 Meta Lp, Gallatin, TN 37066"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -98.5685326,
+                    46.0214191
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Ellendale ND",
+                "h100equ": "9348155634158670,00",
+                "pwrcspt": "68",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "9685 87th Ave SE, Ellendale, ND 58436"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -96.13956343880164,
+                    41.10373263599285
+                ]
+            },
+            "properties": {
+                "name": "Meta Sarpy",
+                "h100equ": "9196563921172310,00",
+                "pwrcspt": "80",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "14436-14998 Fairview Rd, Springfield, NE 68059, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.32724465937395,
+                    37.36023660434716
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Chester VA",
+                "h100equ": "8842849924204140,00",
+                "pwrcspt": "82",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "1401 Meadowville Technology Parkway, Chester, VA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -76.1435333,
+                    41.0838485
+                ]
+            },
+            "properties": {
+                "name": "AWS Berwick",
+                "h100equ": "8135421930267810,00",
+                "pwrcspt": "108",
+                "Owner": "Amazon #confident",
+                "Users": "Anthropic #speculative",
+                "Country": "United States",
+                "Address": "1125 Electron Ave, Berwick, PA 18603"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -83.9141225,
+                    35.1849883
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Marble NC",
+                "h100equ": "788276907529055,00",
+                "pwrcspt": "65",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "155 Palmer Ln, Marble, NC 28905"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -78.604128,
+                    43.3586546
+                ]
+            },
+            "properties": {
+                "name": "Core42 Lake Mariner",
+                "h100equ": "717534108135422,00",
+                "pwrcspt": "58",
+                "Owner": "Core42 #confident",
+                "Users": "G42 #likely",
+                "Country": "United States",
+                "Address": "7725 Lake Rd, Barker, NY 14012"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -98.80282334877519,
+                    29.412839715706927
+                ]
+            },
+            "properties": {
+                "name": "Microsoft SAT40",
+                "h100equ": "6467913087417890,00",
+                "pwrcspt": "75",
+                "Owner": "Microsoft #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "15000 Lambda Drive, San Antonio, TX 78245"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.5368681,
+                    38.7463701
+                ]
+            },
+            "properties": {
+                "name": "STACK Infrastructure NVA02",
+                "h100equ": "6114199090449720,00",
+                "pwrcspt": "85",
+                "Owner": "",
+                "Users": "",
+                "Country": "United States",
+                "Address": "9590 Hornbaker Rd, Manassas, VA 20109"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -75.0184088,
+                    39.4281986
+                ]
+            },
+            "properties": {
+                "name": "Microsoft-Nebius New Jersey",
+                "h100equ": "5684689236988380,00",
+                "pwrcspt": "50",
+                "Owner": "Nebius #confident",
+                "Users": "Microsoft #likely",
+                "Country": "United States",
+                "Address": "3963 S Lincoln Ave, Vineland, New Jersey"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -112.3599884,
+                    33.4194907
+                ]
+            },
+            "properties": {
+                "name": "Stream Phoenix",
+                "h100equ": "461344113188479,00",
+                "pwrcspt": "64",
+                "Owner": "",
+                "Users": "",
+                "Country": "United States",
+                "Address": "2950 S. Litchfield Road"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -98.6866483,
+                    29.4754814
+                ]
+            },
+            "properties": {
+                "name": "Microsoft SAT14",
+                "h100equ": "4517433046993430,00",
+                "pwrcspt": "47",
+                "Owner": "Microsoft #confident",
+                "Users": "",
+                "Country": "United States",
+                "Address": "3545 Wiseman Boulevard, San Antonio, TX 78251"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -98.7901875,
+                    29.4168571
+                ]
+            },
+            "properties": {
+                "name": "Vantage TX1",
+                "h100equ": "38706417382516400,00",
+                "pwrcspt": "32",
+                "Owner": "",
+                "Users": "",
+                "Country": "United States",
+                "Address": "14720 Omicron Dr, San Antonio, TX 78245"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -84.9521507,
+                    34.7134428
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Dalton 1 & 2",
+                "h100equ": "32238504295098500,00",
+                "pwrcspt": "28",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "2205 Industrial South Rd, Dalton, GA, 30721"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -84.4195499,
+                    33.7771892
+                ]
+            },
+            "properties": {
+                "name": "xAI QTS Atlanta",
+                "h100equ": "1147043961596770,00",
+                "pwrcspt": "1732971",
+                "Owner": "SpaceXAI #confident",
+                "Users": "SpaceXAI #confident",
+                "Country": "United States",
+                "Address": "1025 Jefferson Street NW, Atlanta, GA 30318"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -76.2555314,
+                    40.0472199
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Lancaster Greenfield site",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "216 Greenfield Rd, Lancaster, PA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -95.38553122875166,
+                    35.69665895736392
+                ]
+            },
+            "properties": {
+                "name": "CoreWeave Muskogee OK",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "CoreWeave #confident",
+                "Users": "OpenAI #speculative",
+                "Country": "United States",
+                "Address": "1525 W 43rd St S, Muskogee, OK 74401, USA"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -99.8009071,
+                    32.4942321
+                ]
+            },
+            "properties": {
+                "name": "Crusoe Abilene Expansion",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Microsoft #confident",
+                "Users": "Microsoft #likely",
+                "Country": "United States",
+                "Address": "5502 Spinks Rd, Abilene, TX 79601"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -101.311819188433,
+                    35.01733846772652
+                ]
+            },
+            "properties": {
+                "name": "Goodnight",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Google #speculative",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "10001 Lima Rd, Claude, TX 79019"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -91.7156674,
+                    41.9221755
+                ]
+            },
+            "properties": {
+                "name": "Google Cedar Rapids",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -85.0536261,
+                    41.0309293
+                ]
+            },
+            "properties": {
+                "name": "Google Fort Wayne",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Google #confident",
+                "Users": "Google DeepMind #speculative",
+                "Country": "United States",
+                "Address": "6015 Adams Center Road, Fort Wayne, IN 46806"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -83.63562792044765,
+                    41.46241817051243
+                ]
+            },
+            "properties": {
+                "name": "Meta Bowling Green",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "12356 Middleton Pike, Bowling Green, OH 43402"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -91.6267883,
+                    32.4676421
+                ]
+            },
+            "properties": {
+                "name": "Meta Hyperion",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Meta #confident",
+                "Users": "Meta #confident",
+                "Country": "United States",
+                "Address": "Holly Ridge, LA 71269"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -80.87490625153538,
+                    41.15089544511468
+                ]
+            },
+            "properties": {
+                "name": "OpenAI Stargate Lordstown",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Softbank #confident",
+                "Users": "OpenAI #confident",
+                "Country": "United States",
+                "Address": "2300 Hallock Young Rd, Warren, OH 44481"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -99.5615858741658,
+                    32.548324054756
+                ]
+            },
+            "properties": {
+                "name": "OpenAI Stargate Shackelford",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Oracle #confident",
+                "Users": "OpenAI #confident",
+                "Country": "United States",
+                "Address": "175 Private Road 1604, Abilene, TX 79601, Shackelford County"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -91.7510775,
+                    41.9056197
+                ]
+            },
+            "properties": {
+                "name": "QTS Cedar Rapids",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Meta #speculative",
+                "Users": "Meta #speculative",
+                "Country": "United States",
+                "Address": "6200 76th Ave SW, Fairfax, IA 52228"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -112.0342942,
+                    40.2688855
+                ]
+            },
+            "properties": {
+                "name": "QTS Eagle Mountain",
+                "h100equ": "0,00",
+                "pwrcspt": "0",
+                "Owner": "Meta #speculative",
+                "Users": "Meta #speculative",
+                "Country": "United States",
+                "Address": "652 E Hyperscale Way, Eagle Mountain, UT 84013"
+            }
+        }
+    ]
+}
