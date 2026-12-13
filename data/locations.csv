@@ -27,9 +27,9 @@ Meta Temple;20247298777125100,00;178;Meta #confident;Meta #confident;United Stat
 AWS New Albany;20111167256190000,00;213;Amazon #confident;;United States;13360 Miller Rd NW;;
 Google Omaha;19858514401212700,00;237;Google #confident;Google DeepMind #speculative;United States;11110 State St, Omaha, NE 68142;;
 Google Lincoln;19757453259221800,00;141;Google #confident;;United States;5475 Cloud Ct, Lincoln, NE 68514;;
-QTS Richmond 2;18292066700353700,00;180;;;United States;6030ï¿½6070 Technology Blvd, Sandston, VA 23150;;
+QTS Richmond 2;18292066700353700,00;180;;;United States;6030�6070 Technology Blvd, Sandston, VA 23150;;
 Google The Dalles;1753410813542190,00;154;Google #confident;;United States;3500 River Rd, The Dalles, OR;;
-QTS Richmond 3;17483577564426500,00;144;;;United States;3525ï¿½3543 Portugee Rd, Sandston, VA 23150;;
+QTS Richmond 3;17483577564426500,00;144;;;United States;3525�3543 Portugee Rd, Sandston, VA 23150;;
 Meta Montgomery;17451743304699300,00;153;Meta #confident;Meta #confident;United States;Co Rd 42, Montgomery, AL 36105, USA;;
 Meta Kuna;17324767205659400,00;152;Meta #confident;Meta #confident;United States;601 Kuna Mora Rd,  Kuna ID 83634;;
 Meta Cheyenne;1728145528044470,00;152;Meta #confident;Meta #confident;United States;Cheyenne, WY 82007, USA;;
@@ -63,7 +63,7 @@ Microsoft SAT40;6467913087417890,00;75;Microsoft #confident;;United States;15000
 STACK Infrastructure NVA02;6114199090449720,00;85;;;United States;9590 Hornbaker Rd, Manassas, VA 20109;;
 Microsoft-Nebius New Jersey;5684689236988380,00;50;Nebius #confident;Microsoft #likely;United States;3963 S Lincoln Ave, Vineland, New Jersey;;
 Huawei Wuhu;5283072258716520,00;197;Huawei #confident;;China;Wuhu, China;;
-CoreWeave Norway;5077311773623040,00;42;CoreWeave #confident;OpenAI #speculative;Norway;Stï¿½levegen 39, 4715 ï¿½vrebï¿½, Norway;;
+CoreWeave Norway;5077311773623040,00;42;CoreWeave #confident;OpenAI #speculative;Norway;St�levegen 39, 4715 �vreb�, Norway;;
 Nebius Mantsala;4852792066700350,00;75;Nebius #confident;Microsoft #speculative;Finland;;;
 Envision Galaxy Ulanqab;4793127842344620,00;118;;;China;;;
 Southgate Melbourne;4648812531581610,00;41;Firmus #confident;;Australia;;;
@@ -74,13 +74,12 @@ CoreWeave Dalton 1 & 2;32238504295098500,00;28;CoreWeave #confident;OpenAI #spec
 Alibaba Zhangbei;3188479029813040,00;169;Alibaba #confident;Alibaba #likely;China;Alibaba Zhangbei Yun Calculation Data Center, Zhangbei County, Zhangjiakou, Hebei, China, 076471;;
 Start Campus Sines Data Campus;31834259727134900,00;33;Nscale #confident;Microsoft #confident;Portugal;Start Campus - Sustainable Data Center Services, Sines, Portugal;;
 xAI QTS Atlanta;1147043961596770,00;1732971;SpaceXAI #confident;SpaceXAI #confident;United States;1025 Jefferson Street NW, Atlanta, GA 30318;;
-Nscale Keflavik;5821121778676100,00;511;Nscale #confident;;Iceland;Valhallarbraut 868, 262 Reykjanesbï¿½r, Iceland;;
+Nscale Keflavik;5821121778676100,00;511;Nscale #confident;;Iceland;Valhallarbraut 868, 262 Reykjanesb�r, Iceland;;
 Anthropic Barber Lake;0,00;0;Cipher Mining #confident;Anthropic #confident;United States;;;
-CoreWeave Lancaster Greenfield site;0,00;0;CoreWeave #confident;OpenAI #speculative;United States;"216 Greenfield Rd, Lancaster, PA 
-";;
+CoreWeave Lancaster Greenfield site;0,00;0;CoreWeave #confident;OpenAI #speculative;United States;"216 Greenfield Rd, Lancaster, PA";;
 CoreWeave Muskogee OK;0,00;0;CoreWeave #confident;OpenAI #speculative;United States;1525 W 43rd St S, Muskogee, OK 74401, USA;;
 Crusoe Abilene Expansion;0,00;0;Microsoft #confident;Microsoft #likely;United States;5502 Spinks Rd, Abilene, TX 79601;;
-EcoDataCenter 2;0,00;0;Mistral AI #confident;Mistral AI #confident;Sweden;Kvarnsvedsvï¿½gen 420, 784 66 Borlï¿½nge, Sweden;;
+EcoDataCenter 2;0,00;0;Mistral AI #confident;Mistral AI #confident;Sweden;Kvarnsvedsv�gen 420, 784 66 Borl�nge, Sweden;;
 Goodnight;0,00;0;Google #speculative;Google DeepMind #speculative;United States;10001 Lima Rd, Claude, TX 79019;;
 Google Cedar Rapids;0,00;0;Google #confident;Google DeepMind #speculative;United States;5800 EDGEWOOD RD SW CEDAR RAPIDS, IA 52404;;
 Google Fort Wayne;0,00;0;Google #confident;Google DeepMind #speculative;United States;6015 Adams Center Road, Fort Wayne, IN 46806;;
