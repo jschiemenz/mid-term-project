@@ -61,7 +61,7 @@ OpenStreetMap provides the geographical basemap used to display geographical con
 
 ### GeoJSON
 
-GeoJSON is a format for representing geographical data.It allows spatial features to be organized and integrated into web maps, including points, lines, and polygons.
+GeoJSON is a format for representing geographical data. It allows spatial features to be organized and integrated into web maps, including points, lines, and polygons.
 
 ### JavaScript
 
@@ -97,18 +97,21 @@ The `style.css` file controls the visual appearance of the Story Map.It defines 
 
 The stylesheet aims should provide a clear, consistent, and accessible interface, in this case the informations is as many important as the way to ilustration. The visual design supports the geographical content without distracting users from the main objective of the project.
 
-### 5.3 data.js — Geographical Data
+### 5.3 GeoJSON — Geographical Data
 
-The `data.js` file contains the datasets used by the Story Map.
+The `locations-featurelist.geojson` file contains the datasets used by the Story Map.
 
-It separates the geographical information from the map creation and visualization functions.The data can include information about individual data centers, such as:
+It separates the geographical information from the map creation and visualization functions.The data includes points representing datacenters in the US through coordintes.
+Additional properties are also available for further information on each Datacenter:
 
 - Name of the facility.
-- Geographical coordinates.
-- Power capacity.
-- Additional infrastructure characteristics.
+- H100 equivalent (a value representing the computing power if the server infrastructure)
+- Power consumption
+- potential Users
+- Country (US)
+- Address
 
-The file organizes this information into JavaScript data structures that can be accessed by the other project components.Separating the data from the map functionality makes it easier to update information, add new locations, or modify existing attributes without changing the entire map implementation.
+The file organizes this informations (POIs) representing DCs (Datacenters) in a the GeoJASON featurelist sothat it can be accessed by the other project components. Separating the data from the map functionality makes it easier to update information, add new locations, or modify existing attributes without changing the entire map implementation.
 
 ### 5.4 map.js — Interactive Map Creation
 
