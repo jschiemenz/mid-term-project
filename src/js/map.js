@@ -16,48 +16,59 @@ const usBounds = L.latLngBounds(
     [49.5, -66.5]
 );
 
+const BUFFER_RADIUS = 15000;
+
 let map;
 let locationLayer;
 let buffer15kmLayer;
 
 
-// 2. LOAD US AREA OF INTEREST (AOI)
+// 2. LOAD GEOJSON DATA
+
+async function loadGeoJSON(url, errorMessage) {
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(errorMessage);
+    }
+
+    return response.json();
+
+}
+
 
 async function loadUSBoundary() {
 
-    const response = await fetch(
-        "./data/geoBoundaries-USA-ADM1_simplified.geojson"
+    return loadGeoJSON(
+        "./data/geoBoundaries-USA-ADM1_simplified.geojson",
+        "Could not load US boundary GeoJSON"
     );
 
-    if (!response.ok) {
-        throw new Error("Could not load US boundary GeoJSON");
-    }
-
-    const usGeoJSON = await response.json();
-
-    return usGeoJSON;
 }
 
-
-// 3. LOAD LOCATIONS FROM GEOJSON
 
 async function loadLocations() {
 
-    const response = await fetch(
-        "./data/locations-featurelist.geojson"
+    return loadGeoJSON(
+        "./data/locations-featurelist.geojson",
+        "Could not load locations GeoJSON"
     );
 
-    if (!response.ok) {
-        throw new Error("Could not load locations GeoJSON");
-    }
-
-    const locationsGeoJSON = await response.json();
-
-    return locationsGeoJSON;
 }
 
 
-// 4. CONVERT LOCATIONS GEOJSON TO LOCATION DATA
+async function loadMajorWaterBodies() {
+
+    return loadGeoJSON(
+        "./data/major-water-bodies.geojson",
+        "Could not load major water bodies"
+    );
+
+}
+
+
+// 3. CONVERT LOCATIONS GEOJSON TO LOCATION DATA
 
 function getProperty(properties, possibleNames, fallback = "Not specified") {
 
@@ -94,6 +105,7 @@ function getProperty(properties, possibleNames, fallback = "Not specified") {
     }
 
     return fallback;
+
 }
 
 
@@ -124,9 +136,16 @@ function convertLocationsToData(locationsGeoJSON) {
 
         const coordinates = feature.geometry.coordinates;
 
+        // GeoJSON coordinates are ordered as [longitude, latitude]
         if (
-            !coordinates ||
-            coordinates.length < 2
+            !Array.isArray(coordinates) ||
+            coordinates.length < 2 ||
+            !Number.isFinite(coordinates[0]) ||
+            !Number.isFinite(coordinates[1]) ||
+            coordinates[0] < -180 ||
+            coordinates[0] > 180 ||
+            coordinates[1] < -90 ||
+            coordinates[1] > 90
         ) {
             console.warn(
                 `Skipping location feature ${index}: Invalid coordinates`
@@ -143,39 +162,39 @@ function convertLocationsToData(locationsGeoJSON) {
 
             name: getProperty(
                 properties,
-                ["name", "Name", "NAME", "location", "Location", "site_name", "facility_name"],
+                ["name", "location", "site_name", "facility_name"],
                 `Location ${index + 1}`
             ),
 
             h100equ: getProperty(
                 properties,
-                ["h100equ", "H100equ", "h100_equivalents", "H100 equivalents"]
+                ["h100equ", "h100_equivalents", "H100 equivalents"]
             ),
 
             power: getProperty(
                 properties,
-                ["power", "Power", "power_consumption", "Power consumption"]
+                ["power", "power_consumption", "Power consumption"]
             ),
 
             owner: getProperty(
                 properties,
-                ["owner", "Owner", "company", "Company"]
+                ["owner", "company"]
             ),
 
             users: getProperty(
                 properties,
-                ["users", "Users", "customers", "Customers"]
+                ["users", "customers"]
             ),
 
             country: getProperty(
                 properties,
-                ["country", "Country"],
+                ["country"],
                 "United States"
             ),
 
             address: getProperty(
                 properties,
-                ["address", "Address", "full_address", "Full Address"]
+                ["address", "full_address", "Full Address"]
             ),
 
             latitude,
@@ -186,6 +205,21 @@ function convertLocationsToData(locationsGeoJSON) {
     });
 
     return locations;
+
+}
+
+
+// 4. ESCAPE HTML VALUES USED IN POPUPS
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
 }
 
 
@@ -194,10 +228,13 @@ function convertLocationsToData(locationsGeoJSON) {
 function createUSMask(usGeoJSON) {
 
     // Combine the boundary features if necessary
-
     let usFeature;
 
     if (usGeoJSON.type === "FeatureCollection") {
+
+        if (!Array.isArray(usGeoJSON.features) || usGeoJSON.features.length === 0) {
+            throw new Error("US boundary GeoJSON contains no features");
+        }
 
         usFeature = usGeoJSON.features.length === 1
             ? usGeoJSON.features[0]
@@ -213,8 +250,11 @@ function createUSMask(usGeoJSON) {
 
     }
 
-    // Create a polygon covering the map
+    if (!usFeature) {
+        throw new Error("Could not create the US boundary feature");
+    }
 
+    // Create a polygon covering the map
     const worldPolygon = turf.polygon([[
         [-180, -85],
         [180, -85],
@@ -224,7 +264,6 @@ function createUSMask(usGeoJSON) {
     ]]);
 
     // Remove the US area from the world polygon
-
     const outsideUS = turf.difference(
         turf.featureCollection([
             worldPolygon,
@@ -233,7 +272,6 @@ function createUSMask(usGeoJSON) {
     );
 
     // Draw the area outside the US
-
     if (outsideUS) {
 
         L.geoJSON(outsideUS, {
@@ -251,7 +289,6 @@ function createUSMask(usGeoJSON) {
     }
 
     // Draw the US boundary on top of the mask
-
     L.geoJSON(usFeature, {
 
         style: {
@@ -282,7 +319,7 @@ function createBufferLayer(locations) {
 
         L.circle(coordinates, {
 
-            radius: 15000,
+            radius: BUFFER_RADIUS,
             color: "#D9534F",
             fillColor: "#D9534F",
             fillOpacity: 0.06,
@@ -298,45 +335,43 @@ function createBufferLayer(locations) {
 }
 
 
-// 7. CREATE POPUP
+// 7. CREATE LOCATION POPUPS
 
 function createPopupContent(location) {
 
     return `
         <div class="map-popup">
-
-            <h3>${location.name}</h3>
+            <h3>${escapeHTML(location.name)}</h3>
 
             <p>
                 <strong>Owner:</strong>
-                ${location.owner}
+                ${escapeHTML(location.owner)}
             </p>
 
             <p>
                 <strong>Users:</strong>
-                ${location.users}
+                ${escapeHTML(location.users)}
             </p>
 
             <p>
                 <strong>Country:</strong>
-                ${location.country}
+                ${escapeHTML(location.country)}
             </p>
 
             <p>
                 <strong>Power consumption:</strong>
-                ${location.power}
+                ${escapeHTML(location.power)}
             </p>
 
             <p>
                 <strong>H100 equivalents:</strong>
-                ${location.h100equ}
+                ${escapeHTML(location.h100equ)}
             </p>
 
             <p>
                 <strong>Address:</strong>
-                ${location.address}
+                ${escapeHTML(location.address)}
             </p>
-
         </div>
     `;
 
@@ -391,55 +426,32 @@ function createLocationMarkers(locations) {
 }
 
 
-// 9. LOAD MAJOR LAKES AND RESERVOIRS
-
-async function loadMajorWaterBodies() {
-
-    const response = await fetch(
-        "./data/major-water-bodies.geojson"
-    );
-
-    if (!response.ok) {
-        throw new Error("Could not load major water bodies");
-    }
-
-    return await response.json();
-
-}
-
-
-// 10. CREATE MAJOR WATER LAYER
+// 9. CREATE MAJOR WATER LAYER
 
 function createMajorWaterLayer(waterGeoJSON) {
 
     return L.geoJSON(waterGeoJSON, {
 
         style: {
-
             color: "#004B78",
             weight: 1.5,
             fillColor: "#168BD2",
             fillOpacity: 0.75
-
         },
 
         onEachFeature: function(feature, layer) {
 
-            const name =
-                feature.properties.NAME || "Unnamed water body";
-
-            const type =
-                feature.properties.FEATURE || "Water body";
-
-            const area =
-                feature.properties.SQMI;
+            const properties = feature.properties || {};
+            const name = properties.NAME || "Unnamed water body";
+            const type = properties.FEATURE || "Water body";
+            const area = properties.SQMI;
 
             layer.bindPopup(`
-                <strong>${name}</strong><br>
-                Type: ${type}<br>
+                <strong>${escapeHTML(name)}</strong><br>
+                Type: ${escapeHTML(type)}<br>
                 Area: ${
                     area != null
-                        ? area + " square miles"
+                        ? `${escapeHTML(area)} square miles`
                         : "Not available"
                 }
             `);
@@ -451,7 +463,7 @@ function createMajorWaterLayer(waterGeoJSON) {
 }
 
 
-// 11. LOAD AND CREATE MAJOR RIVERS
+// 10. LOAD AND CREATE MAJOR RIVERS
 
 async function loadMajorRivers() {
 
@@ -469,7 +481,7 @@ async function loadMajorRivers() {
         throw new Error("Could not load major rivers");
     }
 
-    return await response.json();
+    return response.json();
 
 }
 
@@ -479,30 +491,24 @@ function createMajorRiversLayer(riversGeoJSON) {
     return L.geoJSON(riversGeoJSON, {
 
         style: {
-
             color: "#003B73",
             weight: 2.5,
             opacity: 0.9
-
         },
 
         onEachFeature: function(feature, layer) {
 
-            const name =
-                feature.properties.NAME || "Unnamed river";
-
-            const system =
-                feature.properties.SYSTEM || "Not specified";
-
-            const length =
-                feature.properties.MILES;
+            const properties = feature.properties || {};
+            const name = properties.NAME || "Unnamed river";
+            const system = properties.SYSTEM || "Not specified";
+            const length = properties.MILES;
 
             layer.bindPopup(`
-                <strong>${name}</strong><br>
-                River system: ${system}<br>
+                <strong>${escapeHTML(name)}</strong><br>
+                River system: ${escapeHTML(system)}<br>
                 Length: ${
-                    length != null
-                        ? Number(length).toFixed(1) + " miles"
+                    length != null && Number.isFinite(Number(length))
+                        ? `${Number(length).toFixed(1)} miles`
                         : "Not available"
                 }
             `);
@@ -514,12 +520,81 @@ function createMajorRiversLayer(riversGeoJSON) {
 }
 
 
+// 11. CREATE MAP LEGEND
+
+function createMapLegend() {
+
+    const legend = L.control({
+        position: "bottomright"
+    });
+
+    legend.onAdd = function() {
+
+        const div = L.DomUtil.create("div", "map-legend");
+
+        div.innerHTML = `
+            <h4>Map Legend</h4>
+
+            <p>
+                <span style="
+                    display:inline-block;
+                    width:9px;
+                    height:9px;
+                    border-radius:50%;
+                    background:#EA4335;
+                    border:1px solid white;
+                    margin-right:6px;">
+                </span>
+                Locations
+            </p>
+
+            <p>
+                <span style="
+                    display:inline-block;
+                    width:18px;
+                    height:3px;
+                    background:#003B73;
+                    margin-right:6px;">
+                </span>
+                Major Rivers
+            </p>
+
+            <p>
+                <span style="
+                    display:inline-block;
+                    width:12px;
+                    height:12px;
+                    background:#168BD2;
+                    margin-right:6px;">
+                </span>
+                Major Lakes and Reservoirs
+            </p>
+
+            <p style="color:#D9534F;">
+                - - - 15 km Buffer
+            </p>
+        `;
+
+        return div;
+
+    };
+
+    legend.addTo(map);
+
+}
+
+
 // 12. INITIALIZE MAP
 
 export async function initializeMap() {
 
-    // Initialize Leaflet map
+    // Avoid initializing the same map container more than once
+    if (map) {
+        map.remove();
+        map = null;
+    }
 
+    // Initialize Leaflet map
     map = L.map("map", {
 
         center: initialCenter,
@@ -530,9 +605,7 @@ export async function initializeMap() {
 
     });
 
-
     // OpenStreetMap background
-
     L.tileLayer(
 
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -543,176 +616,73 @@ export async function initializeMap() {
 
     ).addTo(map);
 
-    // Legend
+    // Add legend independently of data loading
+    createMapLegend();
 
-    const legend = L.control({
-    position: "bottomright"
-    });
-
-    legend.onAdd = function() {
-
-    const div = L.DomUtil.create("div", "map-legend");
-
-    div.innerHTML = `
-
-        <h4>Map Legend</h4>
-
-        <p>
-            <span style="
-                display:inline-block;
-                width:9px;
-                height:9px;
-                border-radius:50%;
-                background:#EA4335;
-                border:1px solid white;
-                margin-right:6px;">
-            </span>
-            Locations
-        </p>
-
-        <p>
-            <span style="
-                display:inline-block;
-                width:18px;
-                height:3px;
-                background:#003B73;
-                margin-right:6px;">
-            </span>
-            Major Rivers
-        </p>
-
-        <p>
-            <span style="
-                display:inline-block;
-                width:12px;
-                height:12px;
-                background:#168BD2;
-                margin-right:6px;">
-            </span>
-            Major Lakes and Reservoirs
-        </p>
-
-        <p style="color:#D9534F;">
-            - - - 15 km Buffer
-        </p>
-
-    `;
-
-    return div;
-
-    };
-
-    legend.addTo(map);
-
-    // Load and display the US boundary
-
+    // Load US boundary
     const usGeoJSON = await loadUSBoundary();
-
     createUSMask(usGeoJSON);
 
-
-    // Load locations from GeoJSON
-
+    // Load locations
     console.log("Loading locations...");
 
     const locationsGeoJSON = await loadLocations();
+    const locations = convertLocationsToData(locationsGeoJSON);
 
-    const locations =
-        convertLocationsToData(locationsGeoJSON);
+    console.log("Locations loaded:", locations.length);
 
-    console.log(
-        "Locations loaded:",
-        locations.length
-    );
-
-
-    // Create location markers
-
+    // Create location markers and 15 km buffers
     createLocationMarkers(locations);
-
-    // Create 15 km buffer layer
-
     createBufferLayer(locations);
 
+    // Load lakes/reservoirs and rivers in parallel
+    console.log("Loading major lakes, reservoirs, and rivers...");
 
-    // Load major lakes and reservoirs
+    const [majorWaterGeoJSON, majorRiversGeoJSON] =
+        await Promise.all([
+            loadMajorWaterBodies(),
+            loadMajorRivers()
+        ]);
 
-    console.log("Loading major lakes and reservoirs...");
-
-    const majorWaterGeoJSON =
-        await loadMajorWaterBodies();
-
+    // Create water layers
     const majorWaterLayer =
         createMajorWaterLayer(majorWaterGeoJSON);
 
-    majorWaterLayer.addTo(map);
-
-
-    // Load major rivers
-
-    console.log("Loading major rivers...");
-
-  // Load major rivers
-
-    const majorRiversGeoJSON = await loadMajorRivers();
-
     const majorRiversLayer =
-    createMajorRiversLayer(majorRiversGeoJSON);
+        createMajorRiversLayer(majorRiversGeoJSON);
 
+    majorWaterLayer.addTo(map);
     majorRiversLayer.addTo(map);
 
-
-    // Create buffer layers
-
-    createBufferLayers(locations);
-
-
-    // Layer control
-
+    // Add layer control
     const overlayMaps = {
-
-    "Locations": locationLayer,
-
-    "Major Lakes and Reservoirs": majorWaterLayer,
-
-    "Major Rivers": majorRiversLayer,
-
-    "15 km Buffer": buffer15kmLayer
-
+        "Locations": locationLayer,
+        "Major Lakes and Reservoirs": majorWaterLayer,
+        "Major Rivers": majorRiversLayer,
+        "15 km Buffer": buffer15kmLayer
     };
 
-
     L.control.layers(
-
         null,
-
         overlayMaps,
-
         {
             collapsed: false
         }
-
     ).addTo(map);
 
-
     // Show the entire United States
-
     map.fitBounds(usBounds, {
-
         padding: [20, 20]
-
     });
 
-
-    setTimeout(() => {
-
-        map.invalidateSize();
-
-    }, 100);
-
+    // Ensure the map is rendered at the correct size
+    requestAnimationFrame(() => {
+        if (map) {
+            map.invalidateSize();
+        }
+    });
 
     console.log("Map initialized successfully.");
-
 
     return locations.length;
 
@@ -726,9 +696,7 @@ export function resetMap() {
     if (map) {
 
         map.fitBounds(usBounds, {
-
             padding: [20, 20]
-
         });
 
     }
