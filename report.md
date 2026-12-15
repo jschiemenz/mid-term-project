@@ -29,7 +29,7 @@ During the project some difficulties appeared especially when it came to collect
 Secondly, loading data for our main water bodies in our AOI caused some processing issues, since our first approach, which was loading our data from OSM into our project did not work out. Only small parts of water bodies were displayed. We solved this problem by using a dataset from ArcGIS Hub for our main lakes and reservoirs, which firstly had to be filtered after our distance and magnitude parameters and data from ArcGIS REST Service Directory for the rivers, which could be done directly via the URL. This however means, that an internet connection has to be ensured. This could be a problem when trying to visualize our webmap without internet connection.  
 
 ## Bibliography
-de Vries-Gao, A. (2025): The carbon and water footprints of data centers and what this could mean for artificial intelligence. In: Perspectices 7, 1, https://doi.org/10.1016/j.patter.2025.101430.
+de Vries-Gao, A. (2025): The carbon and water footprints of data centers and what this could mean for artificial intelligence. In: Perspectives 7, 1, https://doi.org/10.1016/j.patter.2025.101430.
 
 Barnett-Itzhak, Z. (2026): The water footprint of artificial intelligence: Emerging solutions and
 governance imperatives. In: Water Research 299, https://doi.org/10.1016/j.watres.2026.125866.
