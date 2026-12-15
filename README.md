@@ -23,16 +23,16 @@ The main objectives of this project are:
 
 ### 3.1 Interactive Map
 
-The central element of the project is an interactive map that displays the geographical distribution of data centers.In which one, users can navigate the map, zoom in and out, and explore different geographical locations. The map will provide a spatial overview of the infrastructure and allows users to investigate individual data centers.
+The central element of the project is an interactive map that displays the geographical distribution of data centers. In which one, users can navigate the map, zoom in and out, and explore different geographical locations. The map will provide a spatial overview of the infrastructure and allows users to investigate individual data centers.
 
 ### 3.2 Data Center Locations and Information
 
 Each data center is represented by a marker on the map. When users click on a marker, a pop-up window displays additional information about the selected facility. It is depending on the available dataset, the information includes:
 
-- Data center name.
-- Company or owner.
-- Power capacity (MW).
-- Other available infrastructure characteristics.
+- Datacenter name.
+- Owner and User of the datacenter
+- Power consumption and compute power
+- Adress of the datacenter
 
 ### 3.3 Natural Resources and Water Availability
 
@@ -42,18 +42,16 @@ An important component of the project is the relationship between data centers a
 
 The interactive map includes navigation tools and controls that improve the user experience, which includes:
 
-- Zoom in and zoom out.
-- Map navigation.
-- Basemap selection, where available.
+- Zoom in/out + pan
 - Layer controls.
 - Map legends to explain the displayed geographical information.
 
 ## 4. Technologies and Tools
 
-The project uses web mapping technologies to create an interactive geographical visualization, as we can mencioned: 
+The project uses web mapping technologies to create an interactive geographical visualization, as we can mentioned: 
 ### Leaflet.js
 
-Leaflet is the main JavaScript library used to create the interactive map.It allows the visualization of geographical features, the addition of map markers, the creation of pop-up windows, and the integration of different map layers.
+Leaflet is the main JavaScript library used to create the interactive map. It allows the visualization of geographical features, the addition of map markers, the creation of pop-up windows, and the integration of different map layers.
 
 ### OpenStreetMap
 
@@ -65,7 +63,7 @@ GeoJSON is a format for representing geographical data. It allows spatial featur
 
 ### JavaScript
 
-JavaScript connects the geographical data with the interactive elements of the website.It manages map initialization, data visualization, user interactions, and the communication between different project components.
+JavaScript connects the geographical data with the interactive elements of the website. It manages map initialization, data visualization, user interactions, and the communication between different project components.
 
 ## 5. Project Structure and File Organization
 
@@ -73,7 +71,7 @@ The project is organized into different files to separate the website structure,
 
 ### 5.1 index.html — Website Structure
 
-The `index.html` file is the main entry point of the project.It defines the general structure of the website and connects all the different components required to display the Story Map.
+The `index.html` file is the main entry point of the project. It defines the general structure of the website and connects all the different components required to display the Story Map.
 
 Its main responsibilities include:
 
@@ -83,11 +81,11 @@ Its main responsibilities include:
 - Defining the containers where the interactive map and other content are displayed.
 - Loading the required JavaScript files.
 
-The HTML file provides the framework within which the other components operate.It does not contain the main geographical datasets or the detailed map functionality. Instead, it connects the different files and ensures that they work together.
+The HTML file provides the framework within which the other components operate. It does not contain the main geographical datasets or the detailed map functionality. Instead, it connects the different files and ensures that they work together.
 
 ### 5.2 style.css — Visual Design and Layout
 
-The `style.css` file controls the visual appearance of the Story Map.It defines the design elements that determine how the website looks and how users interact with its content.Its main responsibilities include:
+The `style.css` file controls the visual appearance of the Story Map. It defines the design elements that determine how the website looks and how users interact with its content.Its main responsibilities include:
 
 - Defining the overall color palette and visual identity.
 - Setting fonts, text sizes, spacing, and margins.
@@ -101,17 +99,17 @@ The stylesheet aims should provide a clear, consistent, and accessible interface
 
 The `locations-featurelist.geojson` file contains the datasets used by the Story Map.
 
-It separates the geographical information from the map creation and visualization functions.The data includes points representing datacenters in the US through coordintes.
-Additional properties are also available for further information on each Datacenter:
+It separates the geographical information from the map creation and visualization functions. The data includes points representing datacenters in the US through coordinates.
+Additional properties are also available for further information on each datacenter:
 
 - Name of the facility.
 - H100 equivalent (a value representing the computing power if the server infrastructure)
 - Power consumption
 - potential Users
-- Country (US)
+- Country (always US)
 - Address
 
-The file organizes this informations (POIs) representing DCs (Datacenters) in a the GeoJASON featurelist sothat it can be accessed by the other project components. Separating the data from the map functionality makes it easier to update information, add new locations, or modify existing attributes without changing the entire map implementation.
+The file organizes this information (POIs) representing DCs (Datacenters) in a the GeoJASON featurelist sothat it can be accessed by the other project components. Separating the data from the map functionality makes it easier to update information, add new locations, or modify existing attributes without changing the entire map implementation.
 
 ### 5.4 map.js — Interactive Map Creation
 
