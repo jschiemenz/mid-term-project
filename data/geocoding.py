@@ -7,7 +7,7 @@ from geopy import Nominatim
 from geopy.extra.rate_limiter import RateLimiter
 
 # setting up the geocoding api with Nominatim and a ratelimiter
-geolocator = Nominatim(user_agent="trying to geocode for a miterm project(v1.1)  - <email@adress>")
+geolocator = Nominatim(user_agent="trying to geocode for a midterm project(v1.3)  - <email@adress.io>")
 geocode = RateLimiter(
     geolocator.geocode,
     min_delay_seconds=1.1,
