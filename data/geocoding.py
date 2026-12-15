@@ -6,8 +6,8 @@ import json
 from geopy import Nominatim
 from geopy.extra.rate_limiter import RateLimiter
 
-# setting up the geocoding api with Nominatim and a ratelimiter (the email adress was created by tempmail.org or a similar provider)
-geolocator = Nominatim(user_agent="trying to geocode for a miterm project(v1.1)  - tewedix510@gamelug.com")
+# setting up the geocoding api with Nominatim and a ratelimiter
+geolocator = Nominatim(user_agent="trying to geocode for a miterm project(v1.1)  - <email@adress>")
 geocode = RateLimiter(
     geolocator.geocode,
     min_delay_seconds=1.1,
