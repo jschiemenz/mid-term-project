@@ -6,6 +6,7 @@ import json
 from geopy import Nominatim
 from geopy.extra.rate_limiter import RateLimiter
 
+# setting up the geocoding api with Nominatim and a ratelimiter (the email adress was created by tempmail.org or a similar provider)
 geolocator = Nominatim(user_agent="trying to geocode for a miterm project(v1.1)  - tewedix510@gamelug.com")
 geocode = RateLimiter(
     geolocator.geocode,
@@ -15,12 +16,10 @@ geocode = RateLimiter(
     swallow_exceptions=False,
 )
 
-# location = geolocator.geocode("Heinrichstraße 36 8010 Graz Österreich")     # test
-# print(location.address,location.longitude,location.latitude)                # test
-
 nocoords = "./data/locations.csv"
 geocoded = "/data/locations-gc.json"
 
+#specifing the agreed on header names
 header =["name",
         "h100equ",
         "pwrcspt",
@@ -34,28 +33,32 @@ header =["name",
 
 features=[]
 
+#opening the uncoded file for reading in a dictionary
 with open(nocoords,"r", encoding="utf-8") as filereader:
     reader = csv.DictReader(filereader, fieldnames=header,delimiter=";")
 
-    # use newline='' to avoid adding new CR at end of line
+#changing the fileheader to match the specific names and writing it to a new file
     with open('./data/temp.csv', 'w', newline='', encoding="utf-8") as fh: 
         writer = csv.DictWriter(fh, fieldnames=reader.fieldnames)
         writer.writeheader()
         header_mapping = next(reader)
         writer.writerows(reader)
-
+# opening the new file with the correct header again as dictionary
 with open("./data/temp.csv", mode="r", newline="", encoding="utf-8") as infile:
     reader = csv.DictReader(infile,)
     fieldnames = reader.fieldnames or []
     rows = list(reader)
 
+
 for row in rows:
 
+#creating the adress out of the adress and the Country field
     addr = (row.get("Address") or "").strip()
     country = (row.get("Country") or "").strip()
     address = ", ".join(part for part in (addr, country) if part)
     print(address)
 
+# geocoding into loc and placing the lat and long in the respective dictionary place
     loc = geocode(address, timeout=100)
     if loc:
         row["lat"] = str(loc.latitude)
@@ -64,6 +67,7 @@ for row in rows:
     else:
         print(f"Could not geocode: {address!r}")
 
+# writing the geocoded file into a csv ile
 with open("./data/tempgc.csv", mode="w", newline="", encoding="utf-8") as outfile:
     writer = csv.DictWriter(outfile, fieldnames=fieldnames)
     writer.writeheader()
