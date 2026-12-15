@@ -177,9 +177,9 @@ The general workflow is:
 
 The project uses geographical and infrastructure-related information to represent the distribution of data centers and their relationship with natural resources.The datasets are integrated into the project through JavaScript data structures and geographical formats.
 
-AI Data Centers: https://epoch.ai/data/ai-data-centers
-ArcGIS Hub USA Water Bodies: https://hub.arcgis.com/datasets/9dff3cf646704abd9e74265f02abeb09/explore?location=44.540000%2C-121.532000%2C3
-ArcGIS REST Rivers: https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0 
+- AI Data Centers: https://epoch.ai/data/ai-data-centers
+- ArcGIS Hub USA Water Bodies: https://hub.arcgis.com/datasets/9dff3cf646704abd9e74265f02abeb09/explore?location=44.540000%2C-121.532000%2C3
+- ArcGIS REST Rivers: https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0 
 
 ## 8. Project Scope and Limitations
 
