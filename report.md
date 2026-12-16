@@ -10,10 +10,10 @@ The representation of water features is based on two additional data sources rat
 The Epoch AI data was integrated into the project using the GeoJSON format. Each data center is represented as a point geometry defined by longitude and latitude coordinates, with additional information stored as feature properties. This provides point-based spatial resolution rather than detailed building boundaries. 
 The GeoJSON FeatureCollection was used to structure and integrate the coordinates and associated attributes into the map, while OpenStreetMap served as the basemap for geographical reference. The additional datasets for lakes, water bodies and rivers complement the basemap and provide a more detailed representation of hydrological features. All original data sources and their respective licenses are acknowledged to ensure transparency and traceability. 
 
-•	AI Data Centers: https://epoch.ai/data/ai-data-centers
-•	ArcGIS Hub USA Water Bodies: https://hub.arcgis.com/datasets/9dff3cf646704abd9e74265f02abeb09/explore?location=44.540000%2C-121.532000%2C3
-•	ArcGIS REST Rivers:  https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0
-•	GeoBoundaries US: https://www.geoboundaries.org/simplifiedDownloads?version=nightly&q=USA&level=ADM0&region=Northern+America
+-	AI Data Centers: https://epoch.ai/data/ai-data-centers
+-	ArcGIS Hub USA Water Bodies: https://hub.arcgis.com/datasets/9dff3cf646704abd9e74265f02abeb09/explore?location=44.540000%2C-121.532000%2C3
+-	ArcGIS REST Rivers:  https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0
+-	GeoBoundaries US: https://www.geoboundaries.org/simplifiedDownloads?version=nightly&q=USA&level=ADM0&region=Northern+America
 
 ## 3. Data Shadows + Ethics
 Although digital conncetuvuty is often perceived as an inmaterial service, its operation depends on physical infrastructura and natural resources. data cebters rquiere signiifcant amounts of energy and water for computing and cooling, creating environmental pressures that are not always visible in digital networks or geographical representations. Their expansion can also increase competition for local resources and place additional demands on electricity grids and land use.
