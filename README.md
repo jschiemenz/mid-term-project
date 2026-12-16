@@ -177,7 +177,8 @@ The project uses geographical and infrastructure-related information to represen
 
 - AI Data Centers: https://epoch.ai/data/ai-data-centers
 - ArcGIS Hub USA Water Bodies: https://hub.arcgis.com/datasets/9dff3cf646704abd9e74265f02abeb09/explore?location=44.540000%2C-121.532000%2C3
-- ArcGIS REST Rivers: https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0 
+- ArcGIS REST Rivers: https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0
+- GeoBoundaries US: https://www.geoboundaries.org/simplifiedDownloads?version=nightly&q=USA&level=ADM0&region=Northern+America
 
 ## 8. Project Scope and Limitations
 
