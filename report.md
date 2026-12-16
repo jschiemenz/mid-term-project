@@ -1,24 +1,19 @@
 # Topography & Connectivity: Data Centers vs. Natural Resources: AI Datacenters and correlation to waterbodies
 
 ## 1. Context & Justification
-
 AI, while beeing a mainly digital phenomenon with different AI agents still depend on their physical infrastructure (AI datacenters) behind them to work. These datacenters do not only use land, but also consume power and have an environmental impact. One of the impacts is on water - eg through evaporative cooling (Barnett-Itzhaki 2026, p. 1), which thereby makes it important to look at the correlation between waterbodies and AI datacenters. It still is difficult to accurately asses an AI datacenter's carbon footprint due to the lack of accurate distinction between AI and non AI datacenters (de Vries-Gao 2025, p. 1), in detail, the waterfootprint of a AI (datacenter) is even harder to calculate due to the difference between direct and indirect (e.g. through energy consumption) usage (de Vries-Gao 2025, p. 5). Barnett-Itzhaki (2026, p. 5) states, that water-efficient AI infrastructure is possbile, but only through strict governance frameworks which create (among other things) accountability and societal awareness about this topic.
 
 ## 2. Data Provenance
-The project uses two main data sources. OpenStreetMap (OSM) as the geographical basemap and the Epoch AI Data Centers 
-dataset (version from the 10th November 2026) which contains AI data centers worldwide. 
-OpenStreetMap provides geographical information such as roads, cities and other map features. Its data is licensed under the Open Database License (ODbL), which requires appropriate attribution to OpenStreetMap contributors. The Epoch AI dataset is available unter the Creative Commons Attribution [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en) license:
-```Epoch AI, ‘AI data centers’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/data/ai-data-centers’```. It contains information about AI 
-data centers, including their adresses, operators and their power and energy consumption. Epoch AI compiles this 
-information using public documents, company announcements and satellite imagery. The Epoch AI data was integrated into the project using GeoJSON format. To achieve this format, the raw data first had to be converted in a 3-step process:
-- striping the raw csv file to the relevant atributes and adding columns for coordinates
-- geocoding the available adresses
-- converting the geocoded csv dataset to GeoJSON
-  
-This provides point-based spatial resolution rather than detailed building boundaries. 
-The GeoJSON FeatureCollection was used to structure and integrate the coordinated and associated attributes into the map, 
-while OpenStreetMap served as the basemap for geographical reference. The original data sourced are acknowledged to 
-ensure transparency and traceability.
+The project uses several main data sources. OpenStreetMap (OSM) serves as the geographical basemap and the Epoch AI Data Centers dataset (version from the 10th November 2026) is used to locate AI data centers worldwide. In addition, separate dataset were used to represent major lakes, other water bodies and rivers. The GeoBoundaries dataset was used to provide the administrative boundary of the United States.
+OpenStreetMap provides geographical information such as roads, cities and other map features. Its data is licensed under the Open Database License (ODbL), which requires appropriate attribution to OpenStreetMap contributors. The Epoch AI dataset is freely available unter the Creative Commons Attribution (CC BY 4.0) license. It contains information about AI data centers, including their adresses, operators and their power and energy consumption. Epoch AI compiles this information using public documents, company announcements and satellite imagery. 
+The representation of water features is based on two additional data sources rather than the water body data provided by OpenStreetMap. Major lakes and other water bodies are sourced from the ArcGIS Hub dataset, while river data is obtained from the ArcGIS Rest Rivers dataset. These datasets provide additional geographical information for the visualisation of hydrological features. The administrative boundary of the United States is obtained from the GeoBoundaries dataset (simplified version, ADM0 level, Northern America region). It provied the national boundary as a geographic polygon and is used to define the spatial extent of the map. 
+The Epoch AI data was integrated into the project using the GeoJSON format. Each data center is represented as a point geometry defined by longitude and latitude coordinates, with additional information stored as feature properties. This provides point-based spatial resolution rather than detailed building boundaries. 
+The GeoJSON FeatureCollection was used to structure and integrate the coordinates and associated attributes into the map, while OpenStreetMap served as the basemap for geographical reference. The additional datasets for lakes, water bodies and rivers complement the basemap and provide a more detailed representation of hydrological features. All original data sources and their respective licenses are acknowledged to ensure transparency and traceability. 
+
+•	AI Data Centers: https://epoch.ai/data/ai-data-centers
+•	ArcGIS Hub USA Water Bodies: https://hub.arcgis.com/datasets/9dff3cf646704abd9e74265f02abeb09/explore?location=44.540000%2C-121.532000%2C3
+•	ArcGIS REST Rivers:  https://services-ap1.arcgis.com/cLfNx0c5kE4WH71i/ArcGIS/rest/services/Rivers/FeatureServer/0
+•	GeoBoundaries US: https://www.geoboundaries.org/simplifiedDownloads?version=nightly&q=USA&level=ADM0&region=Northern+America
 
 ## 3. Data Shadows + Ethics
 Although digital conncetuvuty is often perceived as an inmaterial service, its operation depends on physical infrastructura and natural resources. data cebters rquiere signiifcant amounts of energy and water for computing and cooling, creating environmental pressures that are not always visible in digital networks or geographical representations. Their expansion can also increase competition for local resources and place additional demands on electricity grids and land use.
