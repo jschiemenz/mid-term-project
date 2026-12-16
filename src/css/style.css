@@ -1,7 +1,5 @@
 
-/* =================================
-   GENERAL PAGE DESIGN
-================================= */
+/* GENERAL PAGE DESIGN */
 
 * {
     box-sizing: border-box;
@@ -15,9 +13,7 @@ body {
 }
 
 
-/* =================================
-   MAIN HEADING / HERO
-================================= */
+/* 1. MAIN HEADING / HERO */
 
 .hero {
     min-height: 100vh;
@@ -68,9 +64,7 @@ body {
 }
 
 
-/* =================================
-   MAP APPEARANCE
-================================= */
+/* 2. MAP APPEARANCE */
 
 #map {
     width: 100%;
@@ -79,9 +73,7 @@ body {
 }
 
 
-/* =================================
-   GOOGLE MAPS STYLE DATA CENTER PINS
-================================= */
+/* 3. GOOGLE MAPS STYLE DATA CENTER PINS */
 
 .google-style-pin {
     background: transparent;
@@ -115,9 +107,7 @@ body {
 }
 
 
-/* =================================
-   COMPACT MAP LEGEND
-================================= */
+/* 4. COMPACT MAP LEGEND */
 
 .map-legend {
     background: rgba(255,255,255,0.92);
@@ -140,9 +130,7 @@ body {
 }
 
 
-/* =================================
-   MAP POPUPS
-================================= */
+/* 5. MAP POPUPS */
 
 .map-popup h3 {
     margin-top: 0;
@@ -154,9 +142,7 @@ body {
 }
 
 
-/* =================================
-   MAP OVERLAY AND CONTROLS
-================================= */
+/* 6. MAP OVERLAY AND CONTROLS */
 
 .map-overlay {
     position: absolute;
@@ -187,9 +173,7 @@ body {
 }
 
 
-/* =================================
-   ADDITIONAL CONTENT SECTIONS
-================================= */
+/* 7. ADDITIONAL CONTENT SECTIONS */
 
 .content-section {
     max-width: 1200px;
@@ -213,9 +197,7 @@ body {
 }
 
 
-/* =================================
-   FOOTER
-================================= */
+/* 8. FOOTER */
 
 footer {
     padding: 25px 20px;
@@ -226,9 +208,7 @@ footer {
 }
 
 
-/* =================================
-   GENERAL MOBILE STYLING
-================================= */
+/* 9. GENERAL MOBILE STYLING */
 
 @media (max-width: 768px) {
 

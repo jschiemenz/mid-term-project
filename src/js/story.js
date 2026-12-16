@@ -1,8 +1,9 @@
 
-// ==========================================
-// STORY.JS
-// Interactive Story Map
-// ==========================================
+/*STORY.JS
+Creates the interactivity of the story map
+map.js
+*/
+
 
 import {
     initializeMap,
@@ -10,21 +11,19 @@ import {
 } from './map.js';
 
 
-// ==========================================
 // 1. INITIALIZE STORY MAP
-// ==========================================
+
 
 document.addEventListener('DOMContentLoaded', async function() {
 
     try {
 
-        // Initialize map and wait for completion
+        
         const numberOfLocations = await initializeMap();
 
 
-        // ==========================================
-        // 2. UPDATE LOCATION COUNT
-        // ==========================================
+// 2. UPDATE LOCATION COUNT
+    
 
         const locationCount = document.getElementById(
             'location-count'
@@ -37,10 +36,9 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         }
 
-
-        // ==========================================
-        // 3. SCROLL-BASED CHAPTER ACTIVATION
-        // ==========================================
+        
+// 3. SCROLL-BASED CHAPTER ACTIVATION 
+    
 
         const chapters = document.querySelectorAll('.chapter');
 
@@ -71,9 +69,9 @@ document.addEventListener('DOMContentLoaded', async function() {
         });
 
 
-        // ==========================================
-        // 3. RESET MAP BUTTON
-        // ==========================================
+
+// 3. CREATE THE RESET MAP BUTTON
+
 
         const resetButton = document.getElementById('reset-map');
 

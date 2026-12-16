@@ -1,8 +1,7 @@
 
 
-/* =================================
-   SCROLLYTELLING LAYOUT
-================================= */
+/* SCROLLYTELLING LAYOUT */
+
 
 .story-layout {
     display: grid;
@@ -12,9 +11,8 @@
 }
 
 
-/* =================================
-   STICKY MAP POSITION
-================================= */
+/* 1. STICKY MAP POSITION */
+
 
 .map-panel {
     position: sticky;
@@ -26,9 +24,8 @@
 }
 
 
-/* =================================
-   STORY CONTENT POSITION
-================================= */
+/* 2. STORY CONTENT POSITION */
+
 
 .story-content {
     grid-column: 1;
@@ -37,9 +34,7 @@
 }
 
 
-/* =================================
-   CHAPTER STRUCTURE
-================================= */
+/* 3. CHAPTER STRUCTURE */
 
 .chapter {
     min-height: 100vh;
@@ -49,7 +44,7 @@
     justify-content: center;
 
     padding: 60px 20px;
-    border-bottom: 3px solid #4b111e;
+    border-bottom: 3px solid #5b1a1a;
 
     opacity: 0.7;
     transform: translateY(35px);
@@ -60,7 +55,7 @@
 }
 
 
-/* ACTIVE CHAPTER */
+/* 4. ACTIVE CHAPTER APPEARANCE */
 
 .chapter.active {
     opacity: 1;
@@ -68,9 +63,7 @@
 }
 
 
-/* =================================
-   CHAPTER TYPOGRAPHY
-================================= */
+/* 5. CHAPTER TYPOGRAPHY */
 
 .chapter-number {
     font-size: 20px;
@@ -95,9 +88,7 @@
 }
 
 
-/* =================================
-   MOBILE STORY LAYOUT
-================================= */
+/* 6. MOBILE STORY LAYOUT */
 
 @media (max-width: 768px) {
 
